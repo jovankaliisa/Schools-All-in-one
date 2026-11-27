@@ -412,6 +412,52 @@ tbody tr:hover{background:var(--accent-soft)}
 .profile-readonly div{display:flex;justify-content:space-between;padding:9px 11px;border-radius:8px;background:var(--surface-2);font-size:12px}
 .scrim{display:none;position:fixed;inset:0;z-index:900;background:rgba(0,0,0,.55);border:0}
 .scrim.show{display:block}
+.pw-input-row{display:flex;gap:6px;align-items:center}
+.pw-input-row input{flex:1;min-width:0}
+
+/* OFFICIAL SCHOOL CALENDAR */
+.cal-header-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+.cal-weekday{background:var(--surface-2);padding:10px 8px;text-align:center;font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+.cal-weekday:nth-child(7n){border-right:0}
+.cal-day{min-height:102px;padding:8px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);background:var(--surface);cursor:pointer;display:flex;flex-direction:column;gap:4px;transition:background .15s}
+.cal-day:nth-child(7n){border-right:0}
+.cal-day:hover{background:var(--accent-soft)}
+.cal-day.other{opacity:.45;background:var(--surface-2)}
+.cal-day.today{box-shadow:inset 0 0 0 2px var(--blue);background:var(--accent-soft)}
+.cal-day-head{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700}
+.cal-day-add{opacity:0;font-size:10px;color:var(--accent);font-weight:800}
+.cal-day:hover .cal-day-add{opacity:1}
+.cal-pill{padding:3px 6px;border-radius:6px;font-size:10.5px;font-weight:700;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:rgba(23,105,210,.13);color:var(--blue);border-left:3px solid var(--blue)}
+.cal-pill.holiday{background:rgba(214,69,69,.13);color:var(--red);border-left-color:var(--red)}
+.cal-pill.exam{background:rgba(196,122,0,.15);color:var(--amber);border-left-color:var(--amber)}
+.cal-pill.event{background:rgba(15,159,110,.14);color:var(--green);border-left-color:var(--green)}
+.cal-pill.meeting{background:rgba(124,58,237,.13);color:#7c3aed;border-left-color:#7c3aed}
+
+/* REPORT CARD STUDIO & PRINT PREVIEW */
+.rc-tpl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin-bottom:18px}
+.rc-tpl-card{border:1.5px solid var(--line);border-radius:14px;padding:16px;background:var(--surface-2);display:flex;flex-direction:column;gap:10px;transition:.15s}
+.rc-tpl-card.active{border-color:var(--blue);background:var(--surface);box-shadow:0 8px 24px rgba(11,61,130,.12)}
+.rc-sheet{background:#fff;color:#0f172a;border:1px solid #cbd5e1;border-radius:14px;padding:26px;box-shadow:0 12px 32px rgba(6,26,56,.08)}
+.rc-sheet-head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 20px;border-radius:12px;color:#fff;margin-bottom:18px;flex-wrap:wrap}
+.rc-sheet table{min-width:0;color:#0f172a}
+.rc-sheet th{background:#f1f5f9;color:#334155;border-bottom:1px solid #cbd5e1}
+.rc-sheet td{border-bottom:1px solid #e2e8f0;color:#0f172a}
+
+/* BEHAVIOUR SCALE & SYSTEM GOVERNANCE CONTROLS */
+.scale-config-box{padding:16px;border:1px solid var(--line);border-radius:13px;background:var(--surface-2);margin-bottom:16px}
+.scale-pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.scale-pill{border:1px solid var(--line);background:var(--surface);color:var(--text);padding:5px 11px;border-radius:8px;font-size:11.5px;font-weight:700;font-family:var(--font-mono)}
+.scale-pill.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.sys-lock-banner{padding:14px 16px;border-radius:12px;border:1px solid rgba(214,69,69,.35);background:rgba(214,69,69,.09);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.sys-ctrl-card{border:1px solid var(--line);border-radius:12px;padding:15px;background:var(--surface-2);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sys-ctrl-card.paused{border-color:rgba(214,69,69,.45);background:rgba(214,69,69,.06)}
+
+@media print{
+  body *{visibility:hidden}
+  #rcPreviewSheet,#rcPreviewSheet *{visibility:visible}
+  #rcPreviewSheet{position:fixed;inset:0;width:100%;border:0;box-shadow:none;padding:16px}
+}
 
 /* APPEARANCE STUDIO */
 .swatch-row{display:flex;gap:8px;flex-wrap:wrap}
@@ -704,7 +750,8 @@ tbody tr:hover{background:var(--accent-soft)}
     <button data-page="staff"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>Staff &amp; Admins <span class="nav-badge" id="navStaffCount">0</span></button>
     <button data-page="attendance"><span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Attendance</button>
     <button data-page="behaviour"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01z"/></svg></span>Behaviour System</button>
-    <button data-page="academics"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>Academics &amp; Exams</button>
+    <button data-page="academics"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>Academics &amp; Terms</button>
+    <button data-page="report-cards"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></svg></span>Report Card Studio</button>
     <button data-page="timetable"><span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>Timetable &amp; Calendar</button>
 
     <div class="nav-group-label">Finance &amp; Billing</div>
@@ -832,12 +879,12 @@ tbody tr:hover{background:var(--accent-soft)}
         <div class="card">
           <div class="title"><h3>Quick Command Actions</h3></div>
           <div class="quick">
-            <button onclick="show('students');openStudentModal()"><b>Register Student</b><small>With Payment Code &amp; Parent</small></button>
+            <button onclick="show('students');openStudentModal()"><b>Register Student</b><small>Login Email, Password &amp; Payment Code</small></button>
             <button onclick="show('messages')"><b>Messages &amp; Inbox</b><small>Sorted Inbox &amp; Individual Chat</small></button>
             <button onclick="show('staff')"><b>Staff &amp; Co-Admins</b><small>Register Cooks, Bursars &amp; Admins</small></button>
-            <button onclick="show('timetable')"><b>Timetable Studio</b><small>School &amp; Class Weekly Grid</small></button>
-            <button onclick="show('behaviour')"><b>Behaviour System</b><small>Points &amp; Incident Ledger</small></button>
-            <button onclick="show('proca-overview')"><b>PROCA Kiosk Policies</b><small>Lockdown &amp; Chrome Control</small></button>
+            <button onclick="show('timetable');switchTimetableCalendarTab('calendar')"><b>Official School Calendar</b><small>Mark Official School Days &amp; Holidays</small></button>
+            <button onclick="show('report-cards')"><b>Report Card Studio</b><small>Manage Templates &amp; Sync Schools</small></button>
+            <button onclick="show('settings')"><b>System Pause Controls</b><small>Pause Attendance, Reports &amp; Modules</small></button>
           </div>
         </div>
       </div>
@@ -993,7 +1040,7 @@ tbody tr:hover{background:var(--accent-soft)}
         </div>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Student</th><th>Student No.</th><th>Payment Code</th><th>Class / Level</th><th>School</th><th>Parent / Guardian</th><th>Login Email</th><th>Status</th></tr></thead>
+            <thead><tr><th>Student</th><th>Student No.</th><th>Payment Code</th><th>Class / Level</th><th>School</th><th>Parent / Guardian</th><th>Login Email</th><th>Status</th><th>Actions</th></tr></thead>
             <tbody id="studentsTable"></tbody>
           </table>
         </div>
@@ -1039,12 +1086,12 @@ tbody tr:hover{background:var(--accent-soft)}
     <div class="page" id="teachers">
       <div class="pagecard">
         <div class="title">
-          <div><h3>Teacher Management</h3><p class="muted">Register educators and assign class + subject combinations in one step.</p></div>
+          <div><h3>Teacher Management</h3><p class="muted">Register educators with authenticated login email + password and class/subject assignments.</p></div>
           <button class="btn" type="button" onclick="openTeacherModal()">+ Add Teacher</button>
         </div>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Teacher</th><th>Employee No.</th><th>Subjects</th><th>School</th><th>Phone</th><th>Status</th><th>Login</th></tr></thead>
+            <thead><tr><th>Teacher</th><th>Employee No.</th><th>Subjects</th><th>School</th><th>Login Email</th><th>Status</th><th>Actions</th></tr></thead>
             <tbody id="teachersTable"></tbody>
           </table>
         </div>
@@ -1120,19 +1167,55 @@ tbody tr:hover{background:var(--accent-soft)}
       </div>
     </div>
 
-    <!-- 8. PREMIUM BEHAVIOUR SYSTEM (RESERVED & UPGRADED) -->
+    <!-- 8. PREMIUM BEHAVIOUR SYSTEM (FLEXIBLE ASSESSMENT SCALE) -->
     <div class="page" id="behaviour">
       <div class="pagecard">
         <div class="title">
-          <div><h3>Behaviour &amp; Conduct Intelligence</h3><p class="muted">Track merit points, discipline grades (A–E), early-intervention alerts, and student conduct history across all schools.</p></div>
+          <div><h3>Behaviour &amp; Conduct Intelligence</h3><p class="muted">Flexible assessment scoring (e.g. out of 20, 59, or 100), auto-scaled A–E grade bands, early-intervention alerts, and conduct ledger.</p></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             <button class="secondary" type="button" onclick="exportBehaviourCsv()">Export Ledger CSV</button>
             <button class="btn" type="button" id="openBehaviourModalBtn">+ Record Behaviour</button>
           </div>
         </div>
+
+        <div class="scale-config-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px">
+            <div>
+              <strong style="font-size:13.5px">Flexible Behaviour &amp; Assessment Scale Configuration</strong>
+              <p class="muted">Change maximum assessment score (e.g., from 20 to 59 or 100) and apply to Behaviour, Academics, and Report Cards.</p>
+            </div>
+            <button class="btn small" type="button" id="saveScaleConfigBtn">✓ Save &amp; Apply Scale Everywhere</button>
+          </div>
+          <div class="toolbar" style="margin-bottom:10px">
+            <div class="field"><label>Scope (School)</label><select id="scaleSchoolSelect"><option value="">Global Default (All Schools)</option></select></div>
+            <div class="field"><label>Behaviour Assessment Max (Out Of)</label><input id="behScaleMaxInput" type="number" min="5" max="1000" value="20"></div>
+            <div class="field"><label>Academic Exam Max (Out Of)</label><input id="acadScaleMaxInput" type="number" min="5" max="1000" value="100"></div>
+            <div class="field"><label>Behaviour Scoring Mode</label>
+              <select id="behScaleModeSelect">
+                <option value="assessment">Assessment Score (0 to Max)</option>
+                <option value="points">Merit / Deduction (+/- Points)</option>
+              </select>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+            <div>
+              <span class="muted" style="font-weight:700">Quick Behaviour Max Presets:</span>
+              <div class="scale-pills" id="behScalePresets">
+                <button type="button" class="scale-pill active" data-scale="20">/ 20</button>
+                <button type="button" class="scale-pill" data-scale="30">/ 30</button>
+                <button type="button" class="scale-pill" data-scale="40">/ 40</button>
+                <button type="button" class="scale-pill" data-scale="50">/ 50</button>
+                <button type="button" class="scale-pill" data-scale="59">/ 59</button>
+                <button type="button" class="scale-pill" data-scale="100">/ 100</button>
+              </div>
+            </div>
+            <div id="behBandPreview" class="muted font-mono" style="font-size:11.5px"></div>
+          </div>
+        </div>
+
         <div class="cards" style="margin-bottom:16px">
           <div class="card"><span class="muted">Total Records</span><h3 id="behTotalCount">0</h3></div>
-          <div class="card"><span class="muted">Merit Points Awarded</span><h3 id="behPositivePts" style="color:var(--green)">0</h3></div>
+          <div class="card"><span class="muted" id="behPositiveLabel">Average / Total Score</span><h3 id="behPositivePts" style="color:var(--green)">0</h3></div>
           <div class="card"><span class="muted">Negative Incidents (D/E)</span><h3 id="behNegativeCount" style="color:var(--red)">0</h3></div>
           <div class="card"><span class="muted">Students Flagged for Review</span><h3 id="behRiskCount" style="color:var(--amber)">0</h3></div>
         </div>
@@ -1146,7 +1229,7 @@ tbody tr:hover{background:var(--accent-soft)}
             <h4 style="margin-bottom:10px">Conduct Ledger</h4>
             <div class="table-wrap">
               <table>
-                <thead><tr><th>Date</th><th>Student</th><th>Category</th><th>Grade</th><th>Points</th><th>Notes</th></tr></thead>
+                <thead><tr><th>Date</th><th>Student</th><th>Category</th><th>Grade</th><th>Score / Pts</th><th>Notes</th><th>Actions</th></tr></thead>
                 <tbody id="behLedgerTable"></tbody>
               </table>
             </div>
@@ -1155,7 +1238,7 @@ tbody tr:hover{background:var(--accent-soft)}
             <h4 style="margin-bottom:10px">Student Behaviour Leaderboard &amp; Risk</h4>
             <div class="table-wrap">
               <table>
-                <thead><tr><th>#</th><th>Student</th><th>Net Points</th><th>Incidents</th><th>Standing</th></tr></thead>
+                <thead><tr><th>#</th><th>Student</th><th>Avg / Total</th><th>Incidents</th><th>Standing</th></tr></thead>
                 <tbody id="behLeaderboardTable"></tbody>
               </table>
             </div>
@@ -1164,16 +1247,37 @@ tbody tr:hover{background:var(--accent-soft)}
       </div>
     </div>
 
-    <!-- 9. ACADEMICS & EXAMS (BEYOND 360EDU) -->
+    <!-- 9. ACADEMICS, EXAMS & SUPABASE ACADEMIC TERMS -->
     <div class="page" id="academics">
+      <div class="pagecard" style="margin-bottom:18px">
+        <div class="title">
+          <div><h3>Academic Terms Manager (Supabase Synced)</h3><p class="muted">Manage official Supabase <code>academic_terms</code> per school &amp; year. Active terms automatically sync to Timetable, Behaviour, and Report Cards.</p></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="secondary" type="button" id="refreshTermsBtn">↻ Sync Terms</button>
+            <button class="btn" type="button" id="openTermModalBtn">+ Add Academic Term</button>
+          </div>
+        </div>
+        <div class="toolbar">
+          <div class="field"><label>Filter School</label><select id="termsSchoolFilter"><option value="">All Schools</option></select></div>
+          <div class="field"><label>Academic Year</label><select id="termsYearFilter"></select></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Term Name</th><th>Term #</th><th>School</th><th>Year</th><th>Start Date</th><th>End Date</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="academicTermsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
       <div class="pagecard">
         <div class="title">
-          <div><h3>Academics, Exams &amp; Subject Analytics</h3><p class="muted">Cross-school term performance overview, class averages, and subject mastery insights beyond 360Edu.</p></div>
+          <div><h3>Academics, Exams &amp; Subject Analytics</h3><p class="muted">Cross-school term performance overview, scaled averages (<span id="acadActiveScaleLabel">out of 100</span>), and subject mastery insights.</p></div>
           <button class="btn" type="button" id="refreshAcademicsBtn">Sync Results</button>
         </div>
         <div class="toolbar">
           <div class="field"><label>School</label><select id="acadSchoolSelect"><option value="">All Schools</option></select></div>
           <div class="field"><label>Academic Year</label><select id="acadYearSelect"></select></div>
+          <div class="field"><label>Term</label><select id="acadTermSelect"><option value="">All Terms</option></select></div>
         </div>
         <div class="cards" style="margin-bottom:16px">
           <div class="card"><span class="muted">Active Classes</span><h3 id="acadClassCount">0</h3></div>
@@ -1185,38 +1289,106 @@ tbody tr:hover{background:var(--accent-soft)}
       </div>
     </div>
 
-    <!-- 10. TIMETABLE & CALENDAR (SELECT SCHOOL -> CLASS -> WEEKLY GRID) -->
+    <!-- 9B. REPORT CARD MANAGEMENT & TEMPLATES -->
+    <div class="page" id="report-cards">
+      <div class="pagecard" style="margin-bottom:18px">
+        <div class="title">
+          <div>
+            <h3>Report Card Templates &amp; Global Sync</h3>
+            <p class="muted">Add, customize, set default, or remove report card templates and sync changes across schools, grading scales, and terms.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="secondary" type="button" id="rcSyncAllBtn">↻ Sync Templates to Schools</button>
+            <button class="btn" type="button" id="openRcTemplateModalBtn">+ Add Report Template</button>
+          </div>
+        </div>
+        <div id="rcNotice" class="notice"></div>
+        <div id="rcTemplatesGrid" class="rc-tpl-grid"></div>
+      </div>
+
+      <div class="pagecard">
+        <div class="title">
+          <div><h3>Live Student Report Card Preview &amp; Print</h3><p class="muted">Preview any template populated with live student scores, behaviour scale rating, attendance, and payment code.</p></div>
+          <button class="btn" type="button" id="rcPrintBtn">🖨 Print Report Card</button>
+        </div>
+        <div class="toolbar">
+          <div class="field"><label>School</label><select id="rcSchoolSelect"><option value="">Select school</option></select></div>
+          <div class="field"><label>Student</label><select id="rcStudentSelect"><option value="">Select student</option></select></div>
+          <div class="field"><label>Term</label><select id="rcTermSelect"><option value="Term 1">Term 1</option><option value="Term 2">Term 2</option><option value="Term 3">Term 3</option></select></div>
+          <div class="field"><label>Template</label><select id="rcTemplateSelect"></select></div>
+        </div>
+        <div id="rcPreviewSheet" class="rc-sheet"></div>
+      </div>
+    </div>
+
+    <!-- 10. TIMETABLE & OFFICIAL SCHOOL CALENDAR -->
     <div class="page" id="timetable">
       <div class="pagecard">
         <div class="title">
           <div>
-            <h3>Timetable Studio — School &amp; Class Builder</h3>
-            <p class="muted">Select a school, pick a class/stream and term, then click any period cell on the Monday–Friday grid to schedule subjects &amp; teachers with conflict checking.</p>
+            <h3>Timetable Studio &amp; Official School Calendar</h3>
+            <p class="muted">Build School/Class weekly timetables synced to Supabase terms, or point-and-click any date to mark official school days visible to everyone.</p>
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <div class="seg-bar" id="ttCalTabs">
+            <button type="button" class="seg-btn active" data-tt-tab="timetable">📅 Weekly Timetable</button>
+            <button type="button" class="seg-btn" data-tt-tab="calendar">🗓 Official School Calendar</button>
+          </div>
+        </div>
+
+        <!-- PANE A: WEEKLY TIMETABLE STUDIO -->
+        <div id="ttPaneTimetable">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-bottom:12px">
             <button class="secondary" type="button" id="ttAutoGenerateBtn">⚡ Auto-Fill Sample</button>
             <button class="secondary" type="button" id="ttExportCsvBtn">Export CSV</button>
             <button class="secondary danger-btn" type="button" id="ttClearClassBtn">Clear Class</button>
             <button class="btn" type="button" id="addScheduleSlotBtn">+ Add Period Slot</button>
           </div>
+          <div class="toolbar">
+            <div class="field"><label>1. Select School *</label><select id="ttSchoolSelect"><option value="">Select a school</option></select></div>
+            <div class="field"><label>2. Select Class / Stream *</label><select id="ttClassSelect"><option value="">Select school first</option></select></div>
+            <div class="field"><label>3. Academic Term</label><select id="ttTermSelect"><option value="Term 1">Term 1</option><option value="Term 2">Term 2</option><option value="Term 3">Term 3</option></select></div>
+            <div class="field"><label>Filter Day (List View)</label><select id="ttDayFilter"><option value="">All Days (Mon–Fri)</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option></select></div>
+          </div>
+          <div id="ttActiveSummary" class="muted" style="margin-bottom:12px">Select a school and class above to build or inspect its weekly timetable.</div>
+          <div class="tt-grid-wrap" id="ttWeeklyGridWrap">
+            <div class="empty">Select a School and Class above to view the Monday–Friday timetable grid.</div>
+          </div>
+          <div style="margin-top:18px">
+            <h4 style="margin-bottom:10px">Scheduled Period List</h4>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Day</th><th>Time</th><th>School</th><th>Class</th><th>Subject</th><th>Teacher / Room</th><th>Action</th></tr></thead>
+                <tbody id="timetableBody"></tbody>
+              </table>
+            </div>
+          </div>
         </div>
-        <div class="toolbar">
-          <div class="field"><label>1. Select School *</label><select id="ttSchoolSelect"><option value="">Select a school</option></select></div>
-          <div class="field"><label>2. Select Class / Stream *</label><select id="ttClassSelect"><option value="">Select school first</option></select></div>
-          <div class="field"><label>3. Term</label><select id="ttTermSelect"><option value="Term 1">Term 1</option><option value="Term 2">Term 2</option><option value="Term 3">Term 3</option></select></div>
-          <div class="field"><label>Filter Day (List View)</label><select id="ttDayFilter"><option value="">All Days (Mon–Fri)</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option></select></div>
-        </div>
-        <div id="ttActiveSummary" class="muted" style="margin-bottom:12px">Select a school and class above to build or inspect its weekly timetable.</div>
-        <div class="tt-grid-wrap" id="ttWeeklyGridWrap">
-          <div class="empty">Select a School and Class above to view the Monday–Friday timetable grid.</div>
-        </div>
-        <div style="margin-top:18px">
-          <h4 style="margin-bottom:10px">Scheduled Period List</h4>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Day</th><th>Time</th><th>School</th><th>Class</th><th>Subject</th><th>Teacher / Room</th><th>Action</th></tr></thead>
-              <tbody id="timetableBody"></tbody>
-            </table>
+
+        <!-- PANE B: OFFICIAL SCHOOL CALENDAR -->
+        <div id="ttPaneCalendar" class="hidden">
+          <div class="cal-header-bar">
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+              <select id="calSchoolFilter" style="width:auto;min-width:210px"><option value="">All Schools (Official Platform-Wide)</option></select>
+              <div style="display:flex;gap:6px;align-items:center">
+                <button type="button" class="secondary" id="calPrevBtn">‹ Prev</button>
+                <strong id="calMonthLabel" style="min-width:150px;text-align:center;font-size:15px">Month YYYY</strong>
+                <button type="button" class="secondary" id="calNextBtn">Next ›</button>
+                <button type="button" class="secondary" id="calTodayBtn">Today</button>
+              </div>
+            </div>
+            <button type="button" class="btn" id="calAddEventBtn">+ Mark Official School Day</button>
+          </div>
+          <p class="muted" style="margin-bottom:12px">Click any date cell on the calendar to mark Official School Days, Holidays, Exam Dates, or Events visible to all students, teachers, parents, and schools.</p>
+          <div id="calGrid" class="cal-grid"></div>
+
+          <div style="margin-top:18px">
+            <h4 style="margin-bottom:10px">Official Marked Days &amp; Events</h4>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Date</th><th>Title</th><th>Category</th><th>Scope</th><th>Visibility</th><th>Actions</th></tr></thead>
+                <tbody id="calEventsTableBody"></tbody>
+              </table>
+            </div>
           </div>
         </div>
       </div>
@@ -1536,15 +1708,54 @@ tbody tr:hover{background:var(--accent-soft)}
       </div>
     </div>
 
-    <!-- 27. SETTINGS -->
+    <!-- 27. SETTINGS & SYSTEM GOVERNANCE PAUSE CONTROLS -->
     <div class="page" id="settings">
-      <div class="pagecard">
-        <div class="title"><h3>System Settings &amp; Integrations</h3></div>
+      <div class="pagecard" style="margin-bottom:18px">
+        <div class="title">
+          <div><h3>System Settings &amp; Governance Pause Controls</h3><p class="muted">Pause or block Attendance, Reports, Exam Results, Behaviour, Report Cards, Fees, Messaging, or the entire platform per school or globally via Supabase <code>school_settings</code>.</p></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="secondary" type="button" id="sysResumeAllBtn">▶ Resume All Modules</button>
+            <button class="secondary danger-btn" type="button" id="sysPauseAllBtn">⏸ Pause Everything</button>
+            <button class="btn" type="button" id="sysSaveSettingsBtn">✓ Save System Controls</button>
+          </div>
+        </div>
+
+        <div id="sysSettingsNotice" class="notice"></div>
+
+        <div class="toolbar">
+          <div class="field"><label>Target School / Scope</label><select id="sysSchoolSelect"><option value="__all__">Global — Apply to All Schools</option></select></div>
+          <div class="field"><label>Default Academic Year</label><input id="sysDefaultYearInput" type="number" min="2020" max="2100" value="2026"></div>
+          <div class="field"><label>System Maintenance Banner (Shown When Paused)</label><input id="sysMaintenanceBanner" placeholder="e.g. Term results and attendance writes are paused during verification."></div>
+        </div>
+
+        <div id="sysMasterBanner" class="sys-lock-banner hidden">
+          <div>
+            <strong style="color:var(--red)">⚠ FULL SYSTEM PAUSE ACTIVE</strong>
+            <div class="muted">Non-admin writes for Attendance, Results, Reports, Behaviour, Fees, and Messaging are blocked for the selected scope.</div>
+          </div>
+          <span class="badge err">LOCKED</span>
+        </div>
+
+        <div id="sysControlsGrid" class="grid-3" style="margin-bottom:18px"></div>
+
         <div class="detail-grid">
           <div class="detail-item"><small>Platform</small><strong>ACCESS UG + PROCA Control Plane</strong></div>
           <div class="detail-item"><small>Database</small><strong style="color:var(--green)">Supabase Connected</strong></div>
           <div class="detail-item"><small>Default Academic Year</small><strong id="settingsYearDisplay">2026</strong></div>
           <div class="detail-item"><small>Appearance Mode</small><strong id="settingsThemeDisplay">Classic Light</strong></div>
+        </div>
+      </div>
+
+      <div class="pagecard">
+        <div class="title">
+          <div><h4>Per-School Governance Status Matrix</h4><p class="muted">Live view of paused vs. active modules for each registered school.</p></div>
+          <button class="secondary" type="button" id="sysRefreshMatrixBtn">↻ Refresh Status</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>School</th><th>Attendance</th><th>Results</th><th>Reports</th><th>Messaging</th><th>Full Lock</th><th>Quick Action</th></tr></thead>
+            <tbody id="sysSchoolMatrixBody"></tbody>
+          </table>
         </div>
       </div>
     </div>
@@ -1614,17 +1825,25 @@ tbody tr:hover{background:var(--accent-soft)}
 <!-- ADD TEACHER MODAL -->
 <div class="modal" id="teacherModal">
   <div class="modalbox">
-    <div class="modalhead"><div><h3>Add New Teacher</h3><p class="muted">Register teacher and assign class + subject pairs.</p></div><button class="close" type="button" onclick="closeTeacherModal()">×</button></div>
+    <div class="modalhead"><div><h3>Add New Teacher</h3><p class="muted">Create authenticated teacher login email + password and assign class &amp; subject pairs.</p></div><button class="close" type="button" onclick="closeTeacherModal()">×</button></div>
     <form id="teacherForm">
       <div class="formgrid">
         <div class="field"><label>First Name *</label><input id="teacherFirstName" required></div>
         <div class="field"><label>Last Name *</label><input id="teacherLastName" required></div>
         <div class="field"><label>Username *</label><input id="teacherUsername" required autocomplete="off"><div id="teacherUsernameSuggestions" class="muted" style="margin-top:4px"></div></div>
+        <div class="field"><label>School *</label><select id="teacherSchool" required><option value="">Select school</option></select></div>
+        <div class="field"><label>Authenticated Login Email *</label><input id="teacherEmail" type="email" required placeholder="teacher@school.ug" autocomplete="off"></div>
+        <div class="field"><label>Login Password *</label>
+          <div class="pw-input-row">
+            <input id="teacherPassword" type="password" minlength="6" required placeholder="Min 6 characters" autocomplete="new-password">
+            <button type="button" class="small-btn" onclick="togglePwVisibility('teacherPassword', this)">Show</button>
+            <button type="button" class="small-btn" id="generateTeacherPwBtn">Generate</button>
+          </div>
+        </div>
         <div class="field"><label>Gender</label><select id="teacherGender"><option value="">Select</option><option>Male</option><option>Female</option></select></div>
         <div class="field"><label>Date of Birth</label><input id="teacherDob" type="date"></div>
-        <div class="field"><label>Phone</label><input id="teacherPhone" type="tel"></div>
-        <div class="field"><label>Employee Number</label><input id="teacherEmployeeNumber"></div>
-        <div class="field"><label>School *</label><select id="teacherSchool" required><option value="">Select school</option></select></div>
+        <div class="field"><label>Phone</label><input id="teacherPhone" type="tel" placeholder="+256..."></div>
+        <div class="field"><label>Employee Number</label><input id="teacherEmployeeNumber" placeholder="Auto if blank"></div>
         <div class="field" style="grid-column:1/-1"><label>Address</label><input id="teacherAddress"></div>
       </div>
       <div class="assignment-builder">
@@ -1633,25 +1852,33 @@ tbody tr:hover{background:var(--accent-soft)}
         <div id="teacherAssignments"></div>
       </div>
       <div id="teacherMessage" class="db-message"></div>
-      <div class="actions"><button type="button" class="secondary" onclick="closeTeacherModal()">Cancel</button><button type="submit" class="btn" id="saveTeacherBtn">Save Teacher &amp; Assignments</button></div>
+      <div class="actions"><button type="button" class="secondary" onclick="closeTeacherModal()">Cancel</button><button type="submit" class="btn" id="saveTeacherBtn">Save Teacher &amp; Create Login</button></div>
     </form>
   </div>
 </div>
 
-<!-- ADD STUDENT MODAL (WITH PAYMENT CODE REGISTRATION) -->
+<!-- ADD STUDENT MODAL (WITH PAYMENT CODE & AUTH LOGIN) -->
 <div class="modal" id="studentModal">
   <div class="modalbox">
-    <div class="modalhead"><div><h3>Register New Student</h3><p class="muted">Assign school, class, parent login, and unique Payment Code.</p></div><button class="close" type="button" onclick="closeStudentModal()">×</button></div>
+    <div class="modalhead"><div><h3>Register New Student</h3><p class="muted">Assign school, class, Payment Code, and authenticated Student &amp; Parent login accounts.</p></div><button class="close" type="button" onclick="closeStudentModal()">×</button></div>
     <form id="studentForm">
       <div class="formgrid">
         <div class="field"><label>First Name *</label><input id="studentFirstName" required></div>
         <div class="field"><label>Last Name *</label><input id="studentLastName" required></div>
         <div class="field"><label>Username *</label><input id="studentUsername" required autocomplete="off"><div id="studentUsernameSuggestions" class="muted" style="margin-top:4px"></div></div>
-        <div class="field"><label>Gender</label><select id="studentGender"><option value="">Select</option><option>Male</option><option>Female</option></select></div>
-        <div class="field"><label>Date of Birth</label><input id="studentDob" type="date"></div>
         <div class="field"><label>Student Number</label><input id="studentNumber" placeholder="Auto if blank"></div>
         <div class="field"><label>School *</label><select id="studentSchool" required><option value="">Select a school</option></select></div>
         <div class="field"><label>Class / Stream *</label><select id="studentClass" required disabled><option value="">Select school first</option></select></div>
+        <div class="field"><label>Student Login Email *</label><input id="studentEmail" type="email" required placeholder="student@school.ug" autocomplete="off"></div>
+        <div class="field"><label>Student Login Password *</label>
+          <div class="pw-input-row">
+            <input id="studentPassword" type="password" minlength="6" required placeholder="Min 6 characters" autocomplete="new-password">
+            <button type="button" class="small-btn" onclick="togglePwVisibility('studentPassword', this)">Show</button>
+            <button type="button" class="small-btn" id="generateStudentPwBtn">Generate</button>
+          </div>
+        </div>
+        <div class="field"><label>Gender</label><select id="studentGender"><option value="">Select</option><option>Male</option><option>Female</option></select></div>
+        <div class="field"><label>Date of Birth</label><input id="studentDob" type="date"></div>
 
         <div class="payment-code-box">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px">
@@ -1677,26 +1904,33 @@ tbody tr:hover{background:var(--accent-soft)}
         <div class="field"><label>Parent Username *</label><input id="studentParentUsername" required autocomplete="off"><div id="studentParentUsernameSuggestions" class="muted" style="margin-top:4px"></div></div>
         <div class="field"><label>Parent Phone *</label><input id="studentParentPhone" type="tel" required></div>
         <div class="field"><label>Parent Email *</label><input id="studentParentEmail" type="email" required></div>
-        <div class="field"><label>Parent Password *</label><input id="studentParentPassword" type="password" minlength="6" required></div>
+        <div class="field"><label>Parent Password *</label>
+          <div class="pw-input-row">
+            <input id="studentParentPassword" type="password" minlength="6" required autocomplete="new-password">
+            <button type="button" class="small-btn" onclick="togglePwVisibility('studentParentPassword', this)">Show</button>
+          </div>
+        </div>
         <div class="field"><label>Address</label><input id="studentAddress"></div>
       </div>
       <div id="studentMessage" class="db-message"></div>
-      <div class="actions"><button type="button" class="secondary" onclick="closeStudentModal()">Cancel</button><button type="submit" class="btn" id="saveStudentBtn">Save Student &amp; Payment Code</button></div>
+      <div class="actions"><button type="button" class="secondary" onclick="closeStudentModal()">Cancel</button><button type="submit" class="btn" id="saveStudentBtn">Save Student &amp; Create Logins</button></div>
     </form>
   </div>
 </div>
 
-<!-- BEHAVIOUR ENTRY MODAL -->
+<!-- BEHAVIOUR ENTRY MODAL (FLEXIBLE SCALE) -->
 <div class="modal" id="behaviourModal">
-  <div class="modalbox" style="width:min(540px,100%)">
+  <div class="modalbox" style="width:min(560px,100%)">
     <div class="modalhead"><h3>Record Behaviour Entry</h3><button class="close" type="button" onclick="closeBehaviourModal()">×</button></div>
     <form id="behaviourForm">
+      <input id="behEditId" type="hidden">
       <div class="formgrid">
         <div class="field"><label>School *</label><select id="behSchoolSelect" required><option value="">Select school</option></select></div>
         <div class="field"><label>Student *</label><select id="behStudentSelect" required><option value="">Select student</option></select></div>
+        <div class="field"><label>Term</label><select id="behTermSelect"><option value="Term 1">Term 1</option><option value="Term 2">Term 2</option><option value="Term 3">Term 3</option></select></div>
         <div class="field"><label>Category</label><select id="behCategory"><option>Academic Excellence</option><option>Leadership &amp; Service</option><option>Attendance &amp; Punctuality</option><option>Classroom Conduct</option><option>Uniform &amp; Presentation</option><option>PROCA Digital Policy</option></select></div>
-        <div class="field"><label>Grade *</label><select id="behGrade"><option value="A">A — Exemplary (+10 pts)</option><option value="B">B — Good (+5 pts)</option><option value="C">C — Neutral (0 pts)</option><option value="D">D — Warning (-5 pts)</option><option value="E">E — Critical (-10 pts)</option></select></div>
-        <div class="field"><label>Points *</label><input id="behPoints" type="number" value="10" required></div>
+        <div class="field"><label id="behPointsLabel">Score / Points (Out of 20) *</label><input id="behPoints" type="number" step="0.5" value="20" required></div>
+        <div class="field"><label>Grade *</label><select id="behGrade"><option value="A">A — Exemplary</option><option value="B">B — Good</option><option value="C">C — Neutral / Satisfactory</option><option value="D">D — Warning</option><option value="E">E — Critical</option></select></div>
         <div class="field" style="grid-column:1/-1"><label>Notes / Description *</label><textarea id="behNotes" rows="3" required placeholder="Describe the observation or incident…"></textarea></div>
       </div>
       <div class="actions"><button type="button" class="secondary" onclick="closeBehaviourModal()">Cancel</button><button type="submit" class="btn">Save Behaviour Record</button></div>
@@ -1792,21 +2026,120 @@ tbody tr:hover{background:var(--accent-soft)}
         <div class="field"><label>Department / Shift</label><input id="staffDepartment" placeholder="e.g. Kitchen · Morning Shift"></div>
         <div class="field"><label>Staff / ID Number</label><input id="staffCode" placeholder="Auto if blank"></div>
         <div class="field"><label>Phone Number *</label><input id="staffPhone" type="tel" required placeholder="+256..."></div>
-        <div class="field"><label>Email Address</label><input id="staffEmail" type="email" placeholder="staff@school.ug"></div>
+        <div class="field"><label>Authenticated Login Email *</label><input id="staffEmail" type="email" required placeholder="staff@school.ug" autocomplete="off"></div>
         <div class="field"><label>Status</label><select id="staffStatus"><option value="Active">Active</option><option value="On Leave">On Leave</option><option value="Suspended">Suspended</option></select></div>
         <div class="field" style="grid-column:1/-1;padding:12px;border:1px solid var(--line);border-radius:11px;background:var(--surface-2)">
           <label style="display:flex;align-items:center;gap:9px;margin:0;cursor:pointer">
-            <input type="checkbox" id="staffCreateLogin" style="width:16px;height:16px;accent-color:var(--accent)">
-            <span>Create / Provision Supabase Login Account (recommended for Co-Admins, School Admins, Bursars)</span>
+            <input type="checkbox" id="staffCreateLogin" checked style="width:16px;height:16px;accent-color:var(--accent)">
+            <span>Create / Provision Supabase Authenticated Login Account (Co-Admins, Cooks, Bursars, Support Staff)</span>
           </label>
-          <div id="staffLoginPwWrap" class="hidden" style="margin-top:10px">
-            <label>Initial Portal Password *</label>
-            <input id="staffLoginPassword" type="password" minlength="6" placeholder="Min 6 characters">
+          <div id="staffLoginPwWrap" style="margin-top:10px">
+            <label>Portal Login Password *</label>
+            <div class="pw-input-row">
+              <input id="staffLoginPassword" type="password" minlength="6" placeholder="Min 6 characters" autocomplete="new-password">
+              <button type="button" class="small-btn" onclick="togglePwVisibility('staffLoginPassword', this)">Show</button>
+              <button type="button" class="small-btn" id="generateStaffPwBtn">Generate</button>
+            </div>
           </div>
         </div>
       </div>
       <div id="staffMessage" class="db-message"></div>
-      <div class="actions"><button type="button" class="secondary" onclick="closeStaffModal()">Cancel</button><button type="submit" class="btn" id="saveStaffBtn">Save Staff Member</button></div>
+      <div class="actions"><button type="button" class="secondary" onclick="closeStaffModal()">Cancel</button><button type="submit" class="btn" id="saveStaffBtn">Save Staff &amp; Create Login</button></div>
+    </form>
+  </div>
+</div>
+
+<!-- ACADEMIC TERM MODAL (SUPABASE academic_terms) -->
+<div class="modal" id="academicTermModal">
+  <div class="modalbox" style="width:min(540px,100%)">
+    <div class="modalhead"><div><h3 id="termModalTitle">Add Academic Term</h3><p class="muted">Create or update terms in Supabase <code>academic_terms</code>.</p></div><button class="close" type="button" onclick="closeAcademicTermModal()">×</button></div>
+    <form id="academicTermForm">
+      <input id="termEditId" type="hidden">
+      <div class="formgrid">
+        <div class="field"><label>School *</label><select id="termSchoolSelect" required><option value="">Select school</option></select></div>
+        <div class="field"><label>Academic Year *</label><input id="termYearInput" type="number" min="2020" max="2100" value="2026" required></div>
+        <div class="field"><label>Term Number *</label><input id="termNumberInput" type="number" min="1" max="6" value="1" required></div>
+        <div class="field"><label>Term Name *</label><input id="termNameInput" required placeholder="e.g. Term 1"></div>
+        <div class="field"><label>Start Date</label><input id="termStartDateInput" type="date"></div>
+        <div class="field"><label>End Date</label><input id="termEndDateInput" type="date"></div>
+        <div class="field" style="grid-column:1/-1">
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;margin:0">
+            <input type="checkbox" id="termIsCurrentInput" style="width:16px;height:16px;accent-color:var(--accent)">
+            <span>Set as Current Active Term for this school</span>
+          </label>
+        </div>
+      </div>
+      <div class="actions"><button type="button" class="secondary" onclick="closeAcademicTermModal()">Cancel</button><button type="submit" class="btn">Save Academic Term</button></div>
+    </form>
+  </div>
+</div>
+
+<!-- OFFICIAL CALENDAR EVENT MODAL -->
+<div class="modal" id="calendarEventModal">
+  <div class="modalbox" style="width:min(560px,100%)">
+    <div class="modalhead"><div><h3 id="calModalTitle">Mark Official School Day</h3><p class="muted">Mark official days, holidays, or exam schedules visible to everyone.</p></div><button class="close" type="button" onclick="closeCalendarModal()">×</button></div>
+    <form id="calendarEventForm">
+      <input id="calEditId" type="hidden">
+      <div class="formgrid">
+        <div class="field" style="grid-column:1/-1"><label>Day / Event Title *</label><input id="calTitleInput" required placeholder="e.g. Term 1 Opening Day / Independence Day"></div>
+        <div class="field"><label>Category *</label>
+          <select id="calCategorySelect">
+            <option value="school_day">Official School Day</option>
+            <option value="holiday">Public / School Holiday</option>
+            <option value="exam">Examination / Assessment Period</option>
+            <option value="event">Sports / Visitation / Cultural Day</option>
+            <option value="meeting">Parent-Teacher / Admin Meeting</option>
+          </select>
+        </div>
+        <div class="field"><label>School Scope</label><select id="calSchoolSelect"><option value="">All Schools (Official Platform-Wide)</option></select></div>
+        <div class="field"><label>Start Date *</label><input id="calStartDateInput" type="date" required></div>
+        <div class="field"><label>End Date</label><input id="calEndDateInput" type="date"></div>
+        <div class="field" style="grid-column:1/-1"><label>Description / Official Notice</label><textarea id="calDescriptionInput" rows="2" placeholder="Details visible to students, teachers, parents, and schools…"></textarea></div>
+        <div class="field" style="grid-column:1/-1;display:grid;gap:8px">
+          <label style="display:flex;align-items:center;gap:8px;margin:0;cursor:pointer"><input type="checkbox" id="calVisibleAllInput" checked style="width:16px;height:16px;accent-color:var(--accent)"><span>Visible to Everyone as Official School Calendar Entry</span></label>
+          <label style="display:flex;align-items:center;gap:8px;margin:0;cursor:pointer"><input type="checkbox" id="calBroadcastInput" checked style="width:16px;height:16px;accent-color:var(--accent)"><span>Notify Schools &amp; Users on Save</span></label>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" class="secondary danger-btn hidden" id="calDeleteModalBtn">Remove Day</button>
+        <button type="button" class="secondary" onclick="closeCalendarModal()">Cancel</button>
+        <button type="submit" class="btn">Save Official Day</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- REPORT CARD TEMPLATE MODAL -->
+<div class="modal" id="reportTemplateModal">
+  <div class="modalbox" style="width:min(660px,100%)">
+    <div class="modalhead"><div><h3 id="rcModalTitle">Create Report Card Template</h3><p class="muted">Configure layout, assessment scale, and sections synced across schools.</p></div><button class="close" type="button" onclick="closeRcTemplateModal()">×</button></div>
+    <form id="rcTemplateForm">
+      <input id="rcEditId" type="hidden">
+      <div class="formgrid">
+        <div class="field"><label>Template Name *</label><input id="rcNameInput" required placeholder="e.g. UNEB Lower Secondary Report"></div>
+        <div class="field"><label>Assigned School</label><select id="rcTplSchoolSelect"><option value="">All Schools (Global Template)</option></select></div>
+        <div class="field"><label>Academic Level</label>
+          <select id="rcLevelSelect">
+            <option value="All Levels">All Levels</option>
+            <option value="Primary">Primary (P1–P7)</option>
+            <option value="O-Level">O-Level (S1–S4)</option>
+            <option value="A-Level">A-Level (S5–S6)</option>
+          </select>
+        </div>
+        <div class="field"><label>Header Theme Color</label><input id="rcColorInput" type="color" value="#0b3d82" style="height:42px;padding:3px"></div>
+        <div class="field"><label>Assessment Columns (comma-separated)</label><input id="rcColumnsInput" value="BOT, MID, EOT" placeholder="e.g. AOI, MID, EOT"></div>
+        <div class="field"><label>Assessment Out-Of Scale (0 = use global)</label><input id="rcScaleInput" type="number" min="0" max="1000" value="0" placeholder="0 = follow flexible scale"></div>
+        <div class="field" style="grid-column:1/-1"><label>School Motto / Banner Subheader</label><input id="rcMottoInput" placeholder="Access. Choose. Succeed."></div>
+        <div class="field"><label>Class Teacher Default Remark</label><input id="rcTeacherRemarkInput" value="Consistent progress shown across assessed competencies."></div>
+        <div class="field"><label>Head Teacher Default Remark</label><input id="rcHeadRemarkInput" value="Promoted / Keep up the discipline and focus."></div>
+        <div class="field" style="grid-column:1/-1;display:flex;gap:16px;flex-wrap:wrap">
+          <label style="display:flex;align-items:center;gap:6px;margin:0;cursor:pointer"><input type="checkbox" id="rcShowBehaviourInput" checked style="width:16px;height:16px"><span>Include Behaviour Scale</span></label>
+          <label style="display:flex;align-items:center;gap:6px;margin:0;cursor:pointer"><input type="checkbox" id="rcShowAttendanceInput" checked style="width:16px;height:16px"><span>Include Attendance</span></label>
+          <label style="display:flex;align-items:center;gap:6px;margin:0;cursor:pointer"><input type="checkbox" id="rcShowPaymentInput" checked style="width:16px;height:16px"><span>Include Payment Code</span></label>
+          <label style="display:flex;align-items:center;gap:6px;margin:0;cursor:pointer"><input type="checkbox" id="rcIsDefaultInput" style="width:16px;height:16px"><span>Set as Default Template</span></label>
+        </div>
+      </div>
+      <div class="actions"><button type="button" class="secondary" onclick="closeRcTemplateModal()">Cancel</button><button type="submit" class="btn">Save &amp; Sync Template</button></div>
     </form>
   </div>
 </div>
@@ -1837,10 +2170,13 @@ tbody tr:hover{background:var(--accent-soft)}
     <div class="modalhead"><h3>My Profile</h3><button class="close" id="profileClose" type="button">×</button></div>
     <div class="profile-hero"><div class="profile-photo" id="profilePhoto">A</div><div><h4 id="profileModalName">Administrator</h4><p id="profileModalEmail" class="muted"></p><p id="profileModalSchool" class="muted"></p></div></div>
     <div class="profile-readonly"><div><span>Name</span><strong id="profileReadName">—</strong></div><div><span>School</span><strong id="profileReadSchool">—</strong></div><div><span>Email</span><strong id="profileReadEmail">—</strong></div></div>
-    <div style="display:flex;gap:8px;margin-bottom:14px"><button class="btn" id="uploadProfileBtn" type="button">Upload Photo</button><button class="secondary" id="removeProfileBtn" type="button">Remove</button><input id="profileFileInput" type="file" accept="image/*" hidden></div>
-    <div class="formgrid" style="grid-template-columns:1fr">
-      <div class="field"><label>New Password</label><input id="newPassword" type="password" minlength="8"></div>
-      <div class="field"><label>Confirm Password</label><input id="confirmPassword" type="password" minlength="8"></div>
+    <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap"><button class="btn" id="uploadProfileBtn" type="button">Change / Upload Photo</button><button class="secondary" id="removeProfileBtn" type="button">Remove Photo</button><input id="profileFileInput" type="file" accept="image/*" hidden></div>
+    <div class="formgrid" style="grid-template-columns:1fr;margin-bottom:12px">
+      <div class="field"><label>Display Name</label>
+        <div class="pw-input-row"><input id="profileEditName" placeholder="Administrator Name"><button class="small-btn" id="saveProfileNameBtn" type="button">Save Name</button></div>
+      </div>
+      <div class="field"><label>New Password</label><input id="newPassword" type="password" minlength="8" placeholder="Min 8 characters"></div>
+      <div class="field"><label>Confirm Password</label><input id="confirmPassword" type="password" minlength="8" placeholder="Confirm new password"></div>
     </div>
     <div class="actions"><button class="btn" id="changePasswordBtn" type="button">Update Password</button></div>
     <div id="profileStatus" class="muted" style="margin-top:8px"></div>
@@ -1849,7 +2185,7 @@ tbody tr:hover{background:var(--accent-soft)}
 
 <div class="profile-crop-modal" id="profileCropModal" aria-hidden="true">
   <div class="profile-crop-card">
-    <div class="modalhead"><h3>Position Photo</h3><button class="close" id="profileCropClose" type="button">×</button></div>
+    <div class="modalhead"><h3>Position &amp; Crop Photo</h3><button class="close" id="profileCropClose" type="button">×</button></div>
     <div id="profileCropStage" style="width:300px;height:300px;margin:0 auto 12px;border-radius:14px;overflow:hidden;background:#0d1d33;position:relative"><canvas id="profileCropCanvas" width="300" height="300" style="width:100%;height:100%;display:block;touch-action:none"></canvas><div style="position:absolute;inset:10%;border:2px solid rgba(255,255,255,.9);border-radius:50%;box-shadow:0 0 0 999px rgba(0,0,0,.3);pointer-events:none"></div></div>
     <input id="profileZoom" type="range" min="0.5" max="3.5" step="0.01" value="1" style="width:100%">
     <div class="actions"><button class="secondary" id="profileCropCancel" type="button">Cancel</button><button class="btn" id="profileCropSave" type="button">Save Photo</button></div>
@@ -1998,6 +2334,7 @@ let classesCache = [];
 let studentsCache = [];
 let teachersCache = [];
 let staffCache = JSON.parse(localStorage.getItem("accessug_staff_records") || "[]");
+let academicTermsCache = JSON.parse(localStorage.getItem("accessug_academic_terms") || "[]");
 let adminReportsCache = [];
 let behaviourCache = [];
 let notificationsCache = [];
@@ -2005,6 +2342,72 @@ let broadcastHistory = JSON.parse(localStorage.getItem("accessug_broadcast_histo
 let auditLogs = JSON.parse(localStorage.getItem("accessug_audit_logs") || "[]");
 let timetableSlots = JSON.parse(localStorage.getItem("accessug_timetable_slots") || "[]");
 let paymentCodesMap = JSON.parse(localStorage.getItem("accessug_payment_codes") || "{}");
+let officialCalendarEvents = JSON.parse(localStorage.getItem("accessug_official_calendar") || "[]");
+let reportTemplatesCache = JSON.parse(localStorage.getItem("accessug_report_templates") || "[]");
+let scaleSettings = JSON.parse(localStorage.getItem("accessug_scale_settings") || "{}");
+let systemGovernanceMap = JSON.parse(localStorage.getItem("accessug_system_governance") || "{}");
+
+window.togglePwVisibility = (inputId, btn) => {
+  const el = $(inputId);
+  if (!el) return;
+  const show = el.type === "password";
+  el.type = show ? "text" : "password";
+  if (btn) btn.textContent = show ? "Hide" : "Show";
+};
+
+function generateStrongPassword(len = 11) {
+  const upper = "ABCDEFGHJKLMNPQRSTUVWXYZ";
+  const lower = "abcdefghijkmnopqrstuvwxyz";
+  const nums = "23456789";
+  const syms = "@#$!";
+  const all = upper + lower + nums + syms;
+  const pick = (pool) => pool[Math.floor(Math.random() * pool.length)];
+  const chars = [pick(upper), pick(lower), pick(nums), pick(syms)];
+  while (chars.length < len) chars.push(pick(all));
+  return chars.sort(() => Math.random() - 0.5).join("");
+}
+
+async function provisionAuthAccount({ email, password, fullName, role, schoolId = null, username = null, staffRole = null }) {
+  const cleanEmail = String(email || "").trim().toLowerCase();
+  if (!cleanEmail || !password || password.length < 6) {
+    return { ok: false, error: "Valid email and password (min 6 characters) are required." };
+  }
+  try {
+    if (!window.supabase) return { ok: false, error: "Supabase SDK unavailable." };
+    const tempClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+      auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: "accessug_prov_" + Date.now() + "_" + Math.floor(Math.random() * 9999) }
+    });
+    const signRes = await tempClient.auth.signUp({
+      email: cleanEmail,
+      password,
+      options: {
+        data: {
+          full_name: fullName || cleanEmail.split("@")[0],
+          role: role || "staff",
+          school_id: schoolId || null,
+          username: username || null,
+          staff_role: staffRole || null
+        }
+      }
+    });
+    if (signRes.error) {
+      return { ok: false, error: signRes.error.message };
+    }
+    const uid = signRes.data?.user?.id || null;
+    if (uid && supabaseClient) {
+      await supabaseClient.from("profiles").upsert({
+        id: uid,
+        email: cleanEmail,
+        full_name: fullName || cleanEmail.split("@")[0],
+        role: role || "staff",
+        school_id: schoolId || null
+      }, { onConflict: "id" }).then(() => {}).catch(() => {});
+    }
+    return { ok: true, userId: uid, email: cleanEmail, password };
+  } catch (err) {
+    return { ok: false, error: err?.message || "Account provisioning failed." };
+  }
+}
 
 function logAudit(action, target, details) {
   auditLogs.unshift({
@@ -2032,8 +2435,9 @@ const titles = {
   staff: "Staff & Co-Administrators",
   attendance: "Attendance & Authorizations",
   behaviour: "Behaviour & Conduct System",
-  academics: "Academics & Exam Intelligence",
-  timetable: "Timetable Studio",
+  academics: "Academics & Terms",
+  "report-cards": "Report Card Studio",
+  timetable: "Timetable & School Calendar",
   "fees-update": "Fees & Structures",
   "fees-analysis": "Fees Analysis",
   "fees-codes": "Payment Codes Registry",
@@ -2050,7 +2454,7 @@ const titles = {
   "password-manager": "Password Manager",
   "qr-management": "QR Code Attendance",
   appearance: "Appearance & Theme Studio",
-  settings: "System Settings"
+  settings: "System Settings & Governance"
 };
 
 function show(page) {
@@ -2066,14 +2470,16 @@ function show(page) {
   if (page === "students") { loadClasses(); loadStudents(); }
   if (page === "teachers") loadTeachers();
   if (page === "staff") loadStaff();
-  if (page === "behaviour") loadBehaviourRecords();
+  if (page === "behaviour") { loadScaleSettings(); loadBehaviourRecords(); }
   if (page === "reports") loadAdminReports();
   if (page === "messages") { loadMessagesDirectory(); loadNotifications(); renderBroadcastHistory(); }
-  if (page === "academics") loadAcademicsView();
-  if (page === "timetable") initTimetableStudio();
+  if (page === "academics") { loadAcademicTerms(); loadAcademicsView(); }
+  if (page === "report-cards") initReportCardStudio();
+  if (page === "timetable") { loadAcademicTerms(); initTimetableStudio(); initCalendarModule(); }
   if (page === "fees-codes") renderPaymentCodesRegistry();
   if (page === "audit") renderAuditLog();
   if (page === "attendance") loadAdminAttendance();
+  if (page === "settings") initSystemSettingsPage();
   if (page === "users" && window.accessugAdminLoadUsers) window.accessugAdminLoadUsers();
   if (page === "fees-update" && window.accessugAdminLoadFees) window.accessugAdminLoadFees();
   if (page === "fees-analysis" && window.accessugAdminLoadFeeAnalysis) window.accessugAdminLoadFeeAnalysis();
@@ -2441,24 +2847,38 @@ function populateSchoolSelects() {
   const opts = '<option value="">Select a school</option>' + schoolsCache.map((s) => `<option value="${safe(s.id)}">${safe(s.name)}${s.code ? " (" + safe(s.code) + ")" : ""}</option>`).join("");
   const allOpts = '<option value="">All Schools</option>' + schoolsCache.map((s) => `<option value="${safe(s.id)}">${safe(s.name)}</option>`).join("");
   const platformOpts = '<option value="">Platform-Wide / All Schools</option>' + schoolsCache.map((s) => `<option value="${safe(s.id)}">${safe(s.name)}</option>`).join("");
-  ["teacherSchool", "studentSchool", "adminAttendanceSchool", "behSchoolSelect", "ttFormSchool", "ttSchoolSelect", "adminFeesSchool", "adminAnalysisSchool"].forEach((id) => {
+  const globalOpt = '<option value="">Global Default (All Schools)</option>' + schoolsCache.map((s) => `<option value="${safe(s.id)}">${safe(s.name)}</option>`).join("");
+
+  ["teacherSchool", "studentSchool", "adminAttendanceSchool", "behSchoolSelect", "ttFormSchool", "ttSchoolSelect", "adminFeesSchool", "adminAnalysisSchool", "termSchoolSelect", "rcSchoolSelect"].forEach((id) => {
     const el = $(id);
     if (!el) return;
     const prev = el.value;
     el.innerHTML = opts;
     if (prev && schoolsCache.some((s) => String(s.id) === String(prev))) el.value = prev;
   });
-  ["studentSchoolFilter", "behSchoolFilter", "acadSchoolSelect", "staffSchoolFilter", "msgSchoolFilter", "bcInlineSchool"].forEach((id) => {
+  ["studentSchoolFilter", "behSchoolFilter", "acadSchoolSelect", "staffSchoolFilter", "msgSchoolFilter", "bcInlineSchool", "termsSchoolFilter"].forEach((id) => {
     const el = $(id);
     if (!el) return;
     const prev = el.value;
     el.innerHTML = allOpts;
     if (prev) el.value = prev;
   });
-  if ($("staffSchool")) {
-    const prev = $("staffSchool").value;
-    $("staffSchool").innerHTML = platformOpts;
-    if (prev) $("staffSchool").value = prev;
+  ["staffSchool", "calSchoolFilter", "calSchoolSelect", "rcTplSchoolSelect"].forEach((id) => {
+    const el = $(id);
+    if (!el) return;
+    const prev = el.value;
+    el.innerHTML = platformOpts;
+    if (prev) el.value = prev;
+  });
+  if ($("scaleSchoolSelect")) {
+    const prev = $("scaleSchoolSelect").value;
+    $("scaleSchoolSelect").innerHTML = globalOpt;
+    if (prev) $("scaleSchoolSelect").value = prev;
+  }
+  if ($("sysSchoolSelect")) {
+    const prev = $("sysSchoolSelect").value || "__all__";
+    $("sysSchoolSelect").innerHTML = '<option value="__all__">Global — Apply to All Schools</option>' + schoolsCache.map((s) => `<option value="${safe(s.id)}">${safe(s.name)}${s.code ? " (" + safe(s.code) + ")" : ""}</option>`).join("");
+    if (prev) $("sysSchoolSelect").value = prev;
   }
   if ($("procaSchoolSelect")) {
     const prev = $("procaSchoolSelect").value;
@@ -2750,6 +3170,9 @@ async function loadStudents() {
   renderPaymentCodesRegistry();
 }
 
+let armedDeleteStudentId = null;
+let armedDeleteTeacherId = null;
+
 function renderStudentsTable() {
   const q = ($("studentSearch")?.value || "").toLowerCase();
   const sf = $("studentSchoolFilter")?.value || "";
@@ -2771,11 +3194,41 @@ function renderStudentsTable() {
         <td>${safe(st.parent_name || "—")}</td>
         <td>${safe(st.email || st.student_email || "—")}</td>
         <td><span class="badge ok">${safe(st.status || "Active")}</span></td>
+        <td>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button class="small-btn" type="button" onclick="openStudentDetails('${safe(st.id)}')">View</button>
+            <button class="small-btn danger-btn" type="button" onclick="deleteStudentRecord('${safe(st.id)}')">Remove</button>
+          </div>
+        </td>
       </tr>
     `;
   }).join("");
   $("studentsEmpty").style.display = rows.length ? "none" : "block";
 }
+
+window.deleteStudentRecord = async (id) => {
+  if (armedDeleteStudentId !== id) {
+    armedDeleteStudentId = id;
+    toast("Click Remove again within 5 seconds to delete this student.");
+    setTimeout(() => { if (armedDeleteStudentId === id) armedDeleteStudentId = null; }, 5000);
+    return;
+  }
+  armedDeleteStudentId = null;
+  const st = studentsCache.find((x) => String(x.id) === String(id));
+  if (st?.user_id) {
+    await invokeEdgeFunction("admin-user-management", { action: "delete", user_id: st.user_id }).catch(() => {});
+  }
+  const { error } = await supabaseClient.from("students").delete().eq("id", id);
+  if (error) {
+    toast("Delete failed: " + error.message);
+    return;
+  }
+  delete paymentCodesMap[id];
+  localStorage.setItem("accessug_payment_codes", JSON.stringify(paymentCodesMap));
+  logAudit("Student Removed", st ? `${st.first_name} ${st.last_name}` : id, "Removed from registry");
+  toast("Student removed.");
+  await loadStudents();
+};
 
 $("studentSearch")?.addEventListener("input", renderStudentsTable);
 $("studentSchoolFilter")?.addEventListener("change", renderStudentsTable);
@@ -2797,14 +3250,59 @@ window.assignMissingPaymentCode = async (studentId) => {
   await loadStudents();
 };
 
+function getSchoolDomainSlug(schoolId) {
+  const sch = schoolsCache.find((s) => String(s.id) === String(schoolId));
+  const raw = (sch?.code || sch?.name || "accessug").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 14);
+  return (raw || "school") + ".accessug.edu";
+}
+
+function wireAutoEmailField(inputIds, schoolSelectId, emailInputId) {
+  const emailEl = $(emailInputId);
+  if (!emailEl) return;
+  emailEl.addEventListener("input", () => {
+    emailEl.dataset.userEdited = emailEl.value.trim() ? "true" : "";
+  });
+  const syncEmail = () => {
+    if (emailEl.dataset.userEdited === "true") return;
+    const parts = inputIds.map((id) => ($(id)?.value || "").trim().toLowerCase().replace(/[^a-z0-9.]/g, "")).filter(Boolean);
+    if (!parts.length) return;
+    const localPart = parts.join(".").replace(/\.{2,}/g, ".");
+    emailEl.value = `${localPart}@${getSchoolDomainSlug($(schoolSelectId)?.value)}`;
+  };
+  inputIds.forEach((id) => $(id)?.addEventListener("input", syncEmail));
+  $(schoolSelectId)?.addEventListener("change", syncEmail);
+}
+
 function openStudentModal() {
   if (!schoolsCache.length) { toast("Register a school first."); show("schools"); return; }
   $("studentForm").reset();
+  if ($("studentEmail")) $("studentEmail").dataset.userEdited = "";
+  if ($("studentPassword")) $("studentPassword").value = generateStrongPassword();
+  if ($("studentParentPassword")) $("studentParentPassword").value = generateStrongPassword();
   $("studentMessage").className = "db-message";
   populateSchoolSelects();
   $("studentModal").classList.add("show");
 }
 function closeStudentModal() { $("studentModal").classList.remove("show"); }
+
+$("generateStudentPwBtn")?.addEventListener("click", () => {
+  if ($("studentPassword")) {
+    $("studentPassword").value = generateStrongPassword();
+    $("studentPassword").type = "text";
+  }
+});
+$("generateTeacherPwBtn")?.addEventListener("click", () => {
+  if ($("teacherPassword")) {
+    $("teacherPassword").value = generateStrongPassword();
+    $("teacherPassword").type = "text";
+  }
+});
+$("generateStaffPwBtn")?.addEventListener("click", () => {
+  if ($("staffLoginPassword")) {
+    $("staffLoginPassword").value = generateStrongPassword();
+    $("staffLoginPassword").type = "text";
+  }
+});
 
 function wireUsernameSuggestions(firstId, lastId, inputId, boxId) {
   const update = () => {
@@ -2813,13 +3311,17 @@ function wireUsernameSuggestions(firstId, lastId, inputId, boxId) {
     const box = $(boxId);
     if (!f || !l) { if (box) box.textContent = "Enter first and last name."; return; }
     const list = [`${f}.${l}`, `${f}${l}`];
-    box.innerHTML = list.map((x) => `<button type="button" class="small-btn" style="margin:2px" onclick="document.getElementById('${inputId}').value='${x}'">${x}</button>`).join("");
+    box.innerHTML = list.map((x) => `<button type="button" class="small-btn" style="margin:2px" onclick="document.getElementById('${inputId}').value='${x}';document.getElementById('${inputId}').dispatchEvent(new Event('input'))">${x}</button>`).join("");
   };
   $(firstId)?.addEventListener("input", update);
   $(lastId)?.addEventListener("input", update);
 }
 wireUsernameSuggestions("teacherFirstName", "teacherLastName", "teacherUsername", "teacherUsernameSuggestions");
 wireUsernameSuggestions("studentFirstName", "studentLastName", "studentUsername", "studentUsernameSuggestions");
+wireAutoEmailField(["teacherFirstName", "teacherLastName"], "teacherSchool", "teacherEmail");
+wireAutoEmailField(["studentFirstName", "studentLastName"], "studentSchool", "studentEmail");
+wireAutoEmailField(["staffFirstName", "staffLastName"], "staffSchool", "staffEmail");
+
 $("studentParentName")?.addEventListener("input", function () {
   const parts = this.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
   if (parts.length < 2) return;
@@ -2834,54 +3336,128 @@ $("studentForm").addEventListener("submit", async (e) => {
   try {
     const schoolId = $("studentSchool").value, classId = $("studentClass").value;
     if (!schoolId || !classId) throw new Error("Select a school and class.");
+    const studentEmail = $("studentEmail").value.trim().toLowerCase();
+    const studentPassword = $("studentPassword").value;
+    const parentEmail = $("studentParentEmail").value.trim().toLowerCase();
+    const parentPassword = $("studentParentPassword").value;
+    if (!studentEmail || studentPassword.length < 6) throw new Error("Enter a valid Student Login Email and Password (min 6 chars).");
+    if (!parentEmail || parentPassword.length < 6) throw new Error("Enter a valid Parent Email and Password (min 6 chars).");
+
     const c = await supabaseClient.from("classes").select("id,name,level,stream").eq("id", classId).maybeSingle();
     const paymentCode = $("studentPaymentCode").value.trim().toUpperCase() || generateStudentPaymentCode(schoolId);
     const paymentProvider = $("studentPaymentProvider").value;
+    const first = $("studentFirstName").value.trim();
+    const last = $("studentLastName").value.trim();
+    const username = $("studentUsername").value.trim();
+    const parentName = $("studentParentName").value.trim();
+    const parentUsername = $("studentParentUsername").value.trim();
+    const studentNum = $("studentNumber").value.trim() || `STU-${String(Math.floor(10000 + Math.random() * 89999))}`;
 
-    const student = {
+    const studentPayload = {
       type: "student",
       school_id: schoolId,
-      username: $("studentUsername").value.trim(),
-      first_name: $("studentFirstName").value.trim(),
-      last_name: $("studentLastName").value.trim(),
+      username,
+      email: studentEmail,
+      student_email: studentEmail,
+      password: studentPassword,
+      student_password: studentPassword,
+      first_name: first,
+      last_name: last,
       gender: $("studentGender").value || null,
       date_of_birth: $("studentDob").value || null,
-      student_number: $("studentNumber").value.trim() || null,
+      student_number: studentNum,
       class_id: classId,
       class_level: classLabel(c.data),
-      parent_name: $("studentParentName").value.trim(),
-      parent_username: $("studentParentUsername").value.trim(),
+      parent_name: parentName,
+      parent_username: parentUsername,
       parent_phone: $("studentParentPhone").value.trim(),
+      parent_email: parentEmail,
+      parent_password: parentPassword,
       address: $("studentAddress").value.trim() || null,
       payment_code: paymentCode,
       payment_provider: paymentProvider
     };
 
-    const { data: r, error } = await invokeEdgeFunction("admin-register-user", student);
-    if (error || r?.error) throw new Error(r?.error || error?.message || "Registration failed");
-    const rid = r.record_id || r.record?.id;
+    let rid = null;
+    let finalStuEmail = studentEmail;
+    let finalStuPass = studentPassword;
+    let finalParEmail = parentEmail;
+    let finalParPass = parentPassword;
+    let authNote = "";
+
+    const { data: r, error } = await invokeEdgeFunction("admin-register-user", studentPayload);
+    if (!error && !r?.error && (r?.record_id || r?.record?.id)) {
+      rid = r.record_id || r.record?.id;
+      finalStuEmail = r.student_email || studentEmail;
+      finalStuPass = r.student_password || studentPassword;
+      finalParEmail = r.parent_email || parentEmail;
+      finalParPass = r.parent_password || parentPassword;
+    } else {
+      const stuAuth = await provisionAuthAccount({
+        email: studentEmail, password: studentPassword, fullName: `${first} ${last}`.trim(),
+        role: "student", schoolId, username
+      });
+      const parAuth = await provisionAuthAccount({
+        email: parentEmail, password: parentPassword, fullName: parentName,
+        role: "parent", schoolId, username: parentUsername
+      });
+      if (!stuAuth.ok) authNote = ` (Auth note: ${stuAuth.error})`;
+
+      const baseRow = {
+        school_id: schoolId,
+        class_id: classId,
+        class_level: classLabel(c.data),
+        first_name: first,
+        last_name: last,
+        student_number: studentNum,
+        gender: $("studentGender").value || null,
+        date_of_birth: $("studentDob").value || null,
+        parent_name: parentName,
+        parent_phone: $("studentParentPhone").value.trim(),
+        address: $("studentAddress").value.trim() || null,
+        status: "Active"
+      };
+      const extRow = {
+        ...baseRow,
+        user_id: stuAuth.userId || null,
+        email: studentEmail,
+        username,
+        parent_username: parentUsername,
+        parent_user_id: parAuth.userId || null,
+        payment_code: paymentCode,
+        payment_provider: paymentProvider
+      };
+      let ins = await supabaseClient.from("students").insert(extRow).select("id").single();
+      if (ins.error) {
+        ins = await supabaseClient.from("students").insert(baseRow).select("id").single();
+        if (ins.error) throw new Error(ins.error.message || r?.error || error?.message || "Student registration failed.");
+      }
+      rid = ins.data?.id;
+    }
+
     if (rid) {
       paymentCodesMap[rid] = { code: paymentCode, provider: paymentProvider };
       localStorage.setItem("accessug_payment_codes", JSON.stringify(paymentCodesMap));
       const upd = await supabaseClient.from("students").update({
-        username: student.username,
-        parent_username: student.parent_username,
+        email: finalStuEmail,
+        username,
+        parent_username: parentUsername,
         payment_code: paymentCode,
         payment_provider: paymentProvider
       }).eq("id", rid);
       if (upd.error) {
-        await supabaseClient.from("students").update({ username: student.username, parent_username: student.parent_username }).eq("id", rid);
+        await supabaseClient.from("students").update({ username, parent_username: parentUsername }).eq("id", rid).then(() => {}).catch(() => {});
       }
     }
-    $("studentMessage").textContent = `✓ Registered ${student.first_name} ${student.last_name}\nPayment Code: ${paymentCode} (${paymentProvider})\nStudent Email: ${r.student_email || "—"} | Password: ${r.student_password || "—"}\nParent Email: ${r.parent_email || "—"} | Password: ${r.parent_password || "—"}`;
+    $("studentMessage").textContent = `✓ Registered ${first} ${last}${authNote}\nPayment Code: ${paymentCode} (${paymentProvider})\nStudent Login: ${finalStuEmail} | Password: ${finalStuPass}\nParent Login: ${finalParEmail} | Password: ${finalParPass}`;
     $("studentMessage").className = "db-message show ok";
-    logAudit("Student Registered", `${student.first_name} ${student.last_name}`, `Payment Code: ${paymentCode}`);
+    logAudit("Student Registered", `${first} ${last}`, `Email: ${finalStuEmail}, Payment Code: ${paymentCode}`);
     await loadStudents();
   } catch (err) {
     $("studentMessage").textContent = err.message;
     $("studentMessage").className = "db-message show error";
   } finally {
-    btn.disabled = false; btn.textContent = "Save Student & Payment Code";
+    btn.disabled = false; btn.textContent = "Save Student & Create Logins";
   }
 });
 
@@ -2934,21 +3510,51 @@ async function loadTeachers() {
   $("navTchCount").textContent = teachersCache.length;
   $("teachersTable").innerHTML = teachersCache.map((t) => `
     <tr>
-      <td><strong>${safe((t.first_name || "") + " " + (t.last_name || ""))}</strong></td>
-      <td>${safe(t.employee_number || "—")}</td>
-      <td>${safe(t.subject || "—")}</td>
+      <td><strong>${safe((t.first_name || "") + " " + (t.last_name || ""))}</strong><div class="muted">${safe(t.phone || "")}</div></td>
+      <td class="font-mono">${safe(t.employee_number || "—")}</td>
+      <td>${safe(t.subject || "Assigned")}</td>
       <td>${safe(t.schools?.name || "—")}</td>
-      <td>${safe(t.phone || "—")}</td>
+      <td class="font-mono">${safe(t.email || t.username || "—")}</td>
       <td><span class="badge ok">${safe(t.status || "Active")}</span></td>
-      <td><span class="badge">Active</span></td>
+      <td>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="small-btn" type="button" onclick="openTeacherDetails('${safe(t.id)}')">View</button>
+          <button class="small-btn danger-btn" type="button" onclick="deleteTeacherRecord('${safe(t.id)}')">Remove</button>
+        </div>
+      </td>
     </tr>
   `).join("");
   $("teachersEmpty").style.display = teachersCache.length ? "none" : "block";
 }
 
+window.deleteTeacherRecord = async (id) => {
+  if (armedDeleteTeacherId !== id) {
+    armedDeleteTeacherId = id;
+    toast("Click Remove again within 5 seconds to delete this teacher.");
+    setTimeout(() => { if (armedDeleteTeacherId === id) armedDeleteTeacherId = null; }, 5000);
+    return;
+  }
+  armedDeleteTeacherId = null;
+  const t = teachersCache.find((x) => String(x.id) === String(id));
+  await supabaseClient.from("teacher_class_assignments").delete().eq("teacher_id", id).then(() => {}).catch(() => {});
+  if (t?.user_id) {
+    await invokeEdgeFunction("admin-user-management", { action: "delete", user_id: t.user_id }).catch(() => {});
+  }
+  const { error } = await supabaseClient.from("teachers").delete().eq("id", id);
+  if (error) {
+    toast("Delete failed: " + error.message);
+    return;
+  }
+  logAudit("Teacher Removed", t ? `${t.first_name} ${t.last_name}` : id, "Removed from school");
+  toast("Teacher removed.");
+  await loadTeachers();
+};
+
 function openTeacherModal() {
   if (!schoolsCache.length) { toast("Register a school first."); return; }
   $("teacherForm").reset();
+  if ($("teacherEmail")) $("teacherEmail").dataset.userEdited = "";
+  if ($("teacherPassword")) $("teacherPassword").value = generateStrongPassword();
   $("teacherMessage").className = "db-message";
   $("teacherAssignments").innerHTML = "";
   populateSchoolSelects();
@@ -2982,9 +3588,18 @@ $("teacherSchool")?.addEventListener("change", async function () {
 $("teacherForm")?.addEventListener("submit", async (e) => {
   e.preventDefault();
   const btn = $("saveTeacherBtn");
-  btn.disabled = true; btn.textContent = "Saving…";
+  btn.disabled = true; btn.textContent = "Creating Login & Saving…";
   try {
     const sid = $("teacherSchool").value;
+    const email = $("teacherEmail").value.trim().toLowerCase();
+    const password = $("teacherPassword").value;
+    const first = $("teacherFirstName").value.trim();
+    const last = $("teacherLastName").value.trim();
+    const username = $("teacherUsername").value.trim();
+    const empNo = $("teacherEmployeeNumber").value.trim() || `TCH-${String(Math.floor(1000 + Math.random() * 8999))}`;
+    if (!sid) throw new Error("Select a school.");
+    if (!email || password.length < 6) throw new Error("Provide a valid Authenticated Login Email and Password (min 6 characters).");
+
     const plan = [...document.querySelectorAll(".teacher-assignment-row")].map((row) => {
       const checked = row.querySelector(".teacher-class-check")?.checked;
       const subIds = [...row.querySelectorAll(".teacher-subject-check:checked")].map((x) => x.value);
@@ -2992,29 +3607,68 @@ $("teacherForm")?.addEventListener("submit", async (e) => {
     }).filter((x) => x && x.subjectIds.length);
     if (!plan.length) throw new Error("Select at least one class and subject.");
 
+    let tid = null;
+    let finalEmail = email;
+    let finalPassword = password;
+    let authNote = "";
+
     const { data: r, error } = await invokeEdgeFunction("admin-register-user", {
-      type: "teacher", school_id: sid, username: $("teacherUsername").value.trim(),
-      first_name: $("teacherFirstName").value.trim(), last_name: $("teacherLastName").value.trim(),
+      type: "teacher", school_id: sid, username,
+      email, password, teacher_email: email, teacher_password: password,
+      first_name: first, last_name: last,
       gender: $("teacherGender").value || null, date_of_birth: $("teacherDob").value || null,
-      phone: $("teacherPhone").value.trim() || null, employee_number: $("teacherEmployeeNumber").value.trim() || null,
+      phone: $("teacherPhone").value.trim() || null, employee_number: empNo,
       subject: "Assigned", address: $("teacherAddress").value.trim() || null
     });
-    if (error || r?.error) throw new Error(r?.error || error?.message);
-    const tid = r.record_id || r.record?.id;
-    if (tid) {
-      await supabaseClient.from("teachers").update({ username: $("teacherUsername").value.trim() }).eq("id", tid);
-      const rows = plan.flatMap((p) => p.subjectIds.map((subject_id) => ({ teacher_id: tid, class_id: p.classId, subject_id, academic_year: new Date().getFullYear(), status: "active" })));
-      await supabaseClient.from("teacher_class_assignments").insert(rows);
+
+    if (!error && !r?.error && (r?.record_id || r?.record?.id)) {
+      tid = r.record_id || r.record?.id;
+      finalEmail = r.teacher_email || email;
+      finalPassword = r.teacher_password || password;
+    } else {
+      const authRes = await provisionAuthAccount({
+        email, password, fullName: `${first} ${last}`.trim(),
+        role: "teacher", schoolId: sid, username
+      });
+      if (!authRes.ok) authNote = ` (Auth note: ${authRes.error})`;
+      const baseRow = {
+        school_id: sid,
+        first_name: first,
+        last_name: last,
+        gender: $("teacherGender").value || null,
+        date_of_birth: $("teacherDob").value || null,
+        phone: $("teacherPhone").value.trim() || null,
+        employee_number: empNo,
+        subject: "Assigned",
+        address: $("teacherAddress").value.trim() || null,
+        status: "Active"
+      };
+      const extRow = { ...baseRow, user_id: authRes.userId || null, email: finalEmail, username };
+      let ins = await supabaseClient.from("teachers").insert(extRow).select("id").single();
+      if (ins.error) {
+        ins = await supabaseClient.from("teachers").insert(baseRow).select("id").single();
+        if (ins.error) throw new Error(ins.error.message || r?.error || error?.message || "Failed to save teacher.");
+      }
+      tid = ins.data?.id;
     }
-    $("teacherMessage").textContent = `✓ Saved teacher! Email: ${r.teacher_email || "—"} | Password: ${r.teacher_password || "—"}`;
+
+    if (tid) {
+      const upd = await supabaseClient.from("teachers").update({ username, email: finalEmail }).eq("id", tid);
+      if (upd.error) {
+        await supabaseClient.from("teachers").update({ username }).eq("id", tid).then(() => {}).catch(() => {});
+      }
+      const rows = plan.flatMap((p) => p.subjectIds.map((subject_id) => ({ teacher_id: tid, class_id: p.classId, subject_id, academic_year: new Date().getFullYear(), status: "active" })));
+      await supabaseClient.from("teacher_class_assignments").insert(rows).then(() => {}).catch(() => {});
+    }
+    $("teacherMessage").textContent = `✓ Saved teacher & login account!${authNote}\nLogin Email: ${finalEmail} | Password: ${finalPassword}`;
     $("teacherMessage").className = "db-message show ok";
-    logAudit("Teacher Registered", `${$("teacherFirstName").value} ${$("teacherLastName").value}`, `${plan.length} classes assigned`);
+    logAudit("Teacher Registered", `${first} ${last}`, `Email: ${finalEmail}, ${plan.length} classes assigned`);
     await loadTeachers();
   } catch (err) {
     $("teacherMessage").textContent = err.message;
     $("teacherMessage").className = "db-message show error";
   } finally {
-    btn.disabled = false; btn.textContent = "Save Teacher & Assignments";
+    btn.disabled = false; btn.textContent = "Save Teacher & Create Login";
   }
 });
 
@@ -3101,10 +3755,10 @@ $("staffCreateLogin")?.addEventListener("change", () => {
 window.openStaffModal = (editId = "") => {
   populateSchoolSelects();
   $("staffForm").reset();
+  if ($("staffEmail")) $("staffEmail").dataset.userEdited = editId ? "true" : "";
   $("staffMessage").className = "db-message";
   $("staffEditId").value = editId || "";
   $("staffCustomRoleWrap").classList.add("hidden");
-  $("staffLoginPwWrap").classList.add("hidden");
   if (editId) {
     const m = staffCache.find((x) => String(x.id) === String(editId));
     if (m) {
@@ -3125,9 +3779,16 @@ window.openStaffModal = (editId = "") => {
       $("staffPhone").value = m.phone || "";
       $("staffEmail").value = m.email || "";
       $("staffStatus").value = m.status || "Active";
+      $("staffCreateLogin").checked = false;
+      $("staffLoginPwWrap").classList.add("hidden");
+      $("saveStaffBtn").textContent = "Update Staff Member";
     }
   } else {
     $("staffModalTitle").textContent = "Register Staff or Co-Administrator";
+    $("staffCreateLogin").checked = true;
+    $("staffLoginPwWrap").classList.remove("hidden");
+    if ($("staffLoginPassword")) $("staffLoginPassword").value = generateStrongPassword();
+    $("saveStaffBtn").textContent = "Save Staff & Create Login";
   }
   $("staffModal").classList.add("show");
 };
@@ -3136,7 +3797,7 @@ function closeStaffModal() { $("staffModal").classList.remove("show"); }
 $("staffForm")?.addEventListener("submit", async (e) => {
   e.preventDefault();
   const btn = $("saveStaffBtn");
-  btn.disabled = true; btn.textContent = "Saving…";
+  btn.disabled = true; btn.textContent = "Saving & Provisioning…";
   try {
     const editId = $("staffEditId").value;
     const pickedRole = $("staffRole").value;
@@ -3144,14 +3805,16 @@ $("staffForm")?.addEventListener("submit", async (e) => {
     const first = $("staffFirstName").value.trim();
     const last = $("staffLastName").value.trim();
     const schoolId = $("staffSchool").value || null;
-    const email = $("staffEmail").value.trim().toLowerCase() || null;
+    const email = $("staffEmail").value.trim().toLowerCase();
     const staffCode = $("staffCode").value.trim() || `STF-${String(Math.floor(1000 + Math.random() * 8999))}`;
     const wantsLogin = $("staffCreateLogin").checked;
     const pw = $("staffLoginPassword").value;
-    if (wantsLogin && (!email || pw.length < 6)) {
-      throw new Error("Provide a valid Email and Password (min 6 characters) to create a portal login.");
+    if (!email) throw new Error("Provide a valid Authenticated Login Email.");
+    if (wantsLogin && pw.length < 6) {
+      throw new Error("Provide a Portal Login Password (min 6 characters).");
     }
 
+    const portalRole = ADMIN_STAFF_ROLES.has(role) ? "administrator" : "staff";
     const record = {
       id: editId || "stf_" + Date.now(),
       first_name: first,
@@ -3163,41 +3826,77 @@ $("staffForm")?.addEventListener("submit", async (e) => {
       phone: $("staffPhone").value.trim(),
       email,
       status: $("staffStatus").value || "Active",
-      has_login: wantsLogin,
+      has_login: wantsLogin || undefined,
       created_at: new Date().toISOString()
     };
 
     let loginStatusNote = "";
     if (wantsLogin && email) {
+      let provisioned = false;
       const { data: fnData, error: fnErr } = await invokeEdgeFunction("admin-user-management", {
         action: "create_staff",
         email,
         password: pw,
         full_name: `${first} ${last}`.trim(),
-        role: ADMIN_STAFF_ROLES.has(role) ? "administrator" : "staff",
+        role: portalRole,
         staff_role: role,
         school_id: schoolId
       });
       if (!fnErr && !fnData?.error) {
-        loginStatusNote = " Portal login provisioned.";
+        provisioned = true;
+        if (fnData?.user?.id || fnData?.user_id) record.user_id = fnData.user?.id || fnData.user_id;
+        loginStatusNote = ` Login created for ${email}.`;
       } else {
-        loginStatusNote = " Saved to staff directory (ensure admin-user-management Edge Function supports create_staff for auth login).";
+        const { data: regData, error: regErr } = await invokeEdgeFunction("admin-register-user", {
+          type: portalRole,
+          email,
+          password: pw,
+          full_name: `${first} ${last}`.trim(),
+          first_name: first,
+          last_name: last,
+          staff_role: role,
+          school_id: schoolId
+        });
+        if (!regErr && !regData?.error) {
+          provisioned = true;
+          if (regData?.user_id) record.user_id = regData.user_id;
+          loginStatusNote = ` Login created for ${email}.`;
+        } else {
+          const authRes = await provisionAuthAccount({
+            email,
+            password: pw,
+            fullName: `${first} ${last}`.trim(),
+            role: portalRole,
+            schoolId,
+            staffRole: role
+          });
+          if (authRes.ok) {
+            provisioned = true;
+            if (authRes.userId) record.user_id = authRes.userId;
+            loginStatusNote = ` Authenticated account created (${email}).`;
+          } else {
+            loginStatusNote = ` Staff saved (${authRes.error}).`;
+          }
+        }
       }
+      record.has_login = provisioned;
     }
 
     if (editId) {
-      await supabaseClient.from("staff").update(record).eq("id", editId).then(() => {}).catch(() => {});
+      await supabaseClient.from("staff").update({ ...record, id: undefined }).eq("id", editId).then(() => {}).catch(() => {});
       const idx = staffCache.findIndex((x) => String(x.id) === String(editId));
       if (idx >= 0) staffCache[idx] = { ...staffCache[idx], ...record };
       else staffCache.unshift(record);
     } else {
-      const ins = await supabaseClient.from("staff").insert({ ...record, id: undefined }).select().maybeSingle();
+      const insertPayload = { ...record };
+      delete insertPayload.id;
+      const ins = await supabaseClient.from("staff").insert(insertPayload).select().maybeSingle();
       if (!ins.error && ins.data) record.id = ins.data.id;
       staffCache.unshift(record);
     }
 
     localStorage.setItem("accessug_staff_records", JSON.stringify(staffCache));
-    logAudit(editId ? "Staff Updated" : "Staff Registered", `${first} ${last}`, `Role: ${role}`);
+    logAudit(editId ? "Staff Updated" : "Staff Registered", `${first} ${last}`, `Role: ${role} · ${email}`);
     toast(`Saved ${first} ${last} (${role}).${loginStatusNote}`);
     closeStaffModal();
     renderStaffTable();
@@ -3205,7 +3904,7 @@ $("staffForm")?.addEventListener("submit", async (e) => {
     $("staffMessage").textContent = err.message;
     $("staffMessage").className = "db-message show error";
   } finally {
-    btn.disabled = false; btn.textContent = "Save Staff Member";
+    btn.disabled = false; btn.textContent = "Save Staff & Create Login";
   }
 });
 
@@ -3242,14 +3941,134 @@ window.exportStaffCsv = () => {
 };
 
 /* =========================
-   PREMIUM BEHAVIOUR SYSTEM
+   FLEXIBLE BEHAVIOUR & ASSESSMENT SCALE SYSTEM
 ========================= */
+const DEFAULT_SCALE_CONFIG = { behMax: 20, acadMax: 100, mode: "assessment" };
+let armedDeleteBehId = null;
+
+function getActiveScales(schoolId = "") {
+  const globalCfg = scaleSettings.__global__ || DEFAULT_SCALE_CONFIG;
+  const schCfg = schoolId && scaleSettings[String(schoolId)] ? scaleSettings[String(schoolId)] : null;
+  const merged = { ...DEFAULT_SCALE_CONFIG, ...globalCfg, ...(schCfg || {}) };
+  return {
+    behMax: Math.max(5, Number(merged.behMax) || 20),
+    acadMax: Math.max(5, Number(merged.acadMax) || 100),
+    mode: merged.mode === "points" ? "points" : "assessment"
+  };
+}
+
+function getGradeBands(max) {
+  const m = Math.max(5, Number(max) || 20);
+  const aMin = Math.round(m * 0.85);
+  const bMin = Math.round(m * 0.70);
+  const cMin = Math.round(m * 0.50);
+  const dMin = Math.round(m * 0.30);
+  return { m, aMin, bMin, cMin, dMin };
+}
+
+function scoreToGrade(score, max, mode = "assessment") {
+  const n = Number(score || 0);
+  if (mode === "points") {
+    if (n >= Math.round(max * 0.4)) return "A";
+    if (n > 0) return "B";
+    if (n === 0) return "C";
+    if (n > -Math.round(max * 0.3)) return "D";
+    return "E";
+  }
+  const { aMin, bMin, cMin, dMin } = getGradeBands(max);
+  if (n >= aMin) return "A";
+  if (n >= bMin) return "B";
+  if (n >= cMin) return "C";
+  if (n >= dMin) return "D";
+  return "E";
+}
+
+function gradeDefaultScore(grade, max, mode = "assessment") {
+  const m = Math.max(5, Number(max) || 20);
+  if (mode === "points") {
+    return { A: Math.round(m * 0.5), B: Math.round(m * 0.25), C: 0, D: -Math.round(m * 0.25), E: -Math.round(m * 0.5) }[grade] ?? 0;
+  }
+  return { A: m, B: Math.round(m * 0.78), C: Math.round(m * 0.60), D: Math.round(m * 0.40), E: Math.round(m * 0.15) }[grade] ?? Math.round(m * 0.60);
+}
+
+function updateScaleBandPreview() {
+  const max = Math.max(5, Number($("behScaleMaxInput")?.value) || 20);
+  const mode = $("behScaleModeSelect")?.value || "assessment";
+  document.querySelectorAll("#behScalePresets [data-scale]").forEach((btn) => {
+    btn.classList.toggle("active", Number(btn.dataset.scale) === max);
+  });
+  const el = $("behBandPreview");
+  if (el) {
+    if (mode === "points") {
+      el.textContent = `Points Mode (±${max}): Merit +1 to +${max} | Deductions -1 to -${max}`;
+    } else {
+      const { aMin, bMin, cMin, dMin } = getGradeBands(max);
+      el.textContent = `Bands (/ ${max}): A: ${aMin}–${max} | B: ${bMin}–${aMin - 1} | C: ${cMin}–${bMin - 1} | D: ${dMin}–${cMin - 1} | E: 0–${Math.max(0, dMin - 1)}`;
+    }
+  }
+  const modalSid = $("behSchoolSelect")?.value || $("behSchoolFilter")?.value || "";
+  const active = getActiveScales(modalSid);
+  if ($("behPointsLabel")) {
+    $("behPointsLabel").textContent = active.mode === "points" ? `Merit / Deduction Points (±${active.behMax}) *` : `Assessment Score (Out of ${active.behMax}) *`;
+  }
+  if ($("behPoints") && active.mode === "assessment") {
+    $("behPoints").min = "0";
+    $("behPoints").max = String(active.behMax);
+  } else if ($("behPoints")) {
+    $("behPoints").min = String(-active.behMax);
+    $("behPoints").max = String(active.behMax);
+  }
+  if ($("acadActiveScaleLabel")) {
+    $("acadActiveScaleLabel").textContent = `out of ${getActiveScales($("acadSchoolSelect")?.value || "").acadMax}`;
+  }
+}
+
+function loadScaleSettings() {
+  const sid = $("scaleSchoolSelect")?.value || "";
+  const cfg = getActiveScales(sid);
+  if ($("behScaleMaxInput")) $("behScaleMaxInput").value = cfg.behMax;
+  if ($("acadScaleMaxInput")) $("acadScaleMaxInput").value = cfg.acadMax;
+  if ($("behScaleModeSelect")) $("behScaleModeSelect").value = cfg.mode;
+  updateScaleBandPreview();
+}
+
+$("scaleSchoolSelect")?.addEventListener("change", loadScaleSettings);
+$("behScaleMaxInput")?.addEventListener("input", updateScaleBandPreview);
+$("behScaleModeSelect")?.addEventListener("change", updateScaleBandPreview);
+document.querySelectorAll("#behScalePresets [data-scale]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    if ($("behScaleMaxInput")) $("behScaleMaxInput").value = btn.dataset.scale;
+    updateScaleBandPreview();
+  });
+});
+
+$("saveScaleConfigBtn")?.addEventListener("click", async () => {
+  const sid = $("scaleSchoolSelect")?.value || "";
+  const key = sid || "__global__";
+  const behMax = Math.max(5, Number($("behScaleMaxInput")?.value) || 20);
+  const acadMax = Math.max(5, Number($("acadScaleMaxInput")?.value) || 100);
+  const mode = $("behScaleModeSelect")?.value || "assessment";
+  scaleSettings[key] = { behMax, acadMax, mode, updated_at: new Date().toISOString() };
+  localStorage.setItem("accessug_scale_settings", JSON.stringify(scaleSettings));
+  if (sid) {
+    await supabaseClient.from("school_settings").update({ behaviour_max_scale: behMax, assessment_max_scale: acadMax }).eq("school_id", sid).then(() => {}).catch(() => {});
+  }
+  updateScaleBandPreview();
+  renderBehaviourDashboard();
+  if ($("academics")?.classList.contains("active")) void loadAcademicsView();
+  if ($("report-cards")?.classList.contains("active")) void renderReportCardPreview();
+  logAudit("Assessment Scale Updated", sid ? (schoolsCache.find((s) => String(s.id) === String(sid))?.name || sid) : "Global Default", `Behaviour /${behMax} (${mode}), Exams /${acadMax}`);
+  toast(`Applied flexible scale: Behaviour out of ${behMax}, Exams out of ${acadMax}.`);
+});
+
 async function loadBehaviourRecords() {
   const { data, error } = await supabaseClient.from("behaviour_records").select("*").order("created_at", { ascending: false }).limit(300);
+  const local = JSON.parse(localStorage.getItem("accessug_behaviour_local") || "[]");
   if (!error && data) {
-    behaviourCache = data;
+    const ids = new Set(data.map((d) => String(d.id)));
+    behaviourCache = [...data, ...local.filter((l) => !ids.has(String(l.id)))];
   } else {
-    behaviourCache = JSON.parse(localStorage.getItem("accessug_behaviour_local") || "[]");
+    behaviourCache = local;
   }
   renderBehaviourDashboard();
 }
@@ -3259,6 +4078,7 @@ function renderBehaviourDashboard() {
   const sf = $("behSchoolFilter")?.value || "";
   const gf = $("behGradeFilter")?.value || "";
   const stuMap = new Map(studentsCache.map((s) => [String(s.id), s]));
+  const activeCfg = getActiveScales(sf);
 
   const filtered = behaviourCache.filter((b) => {
     if (sf && String(b.school_id) !== String(sf)) return false;
@@ -3268,50 +4088,82 @@ function renderBehaviourDashboard() {
     return !q || stName.toLowerCase().includes(q) || String(b.notes || b.reason || b.category || "").toLowerCase().includes(q);
   });
 
-  const posPts = filtered.filter((b) => Number(b.points || 0) > 0).reduce((n, b) => n + Number(b.points || 0), 0);
   const negCount = filtered.filter((b) => ["D", "E"].includes(String(b.grade || "").toUpperCase())).length;
+  const normalizedValues = filtered.map((b) => {
+    const recMax = Number(b.max_scale || b.scale_max || activeCfg.behMax) || activeCfg.behMax;
+    const raw = Number(b.points ?? b.score ?? 0);
+    return activeCfg.mode === "assessment" ? (raw / recMax) * activeCfg.behMax : raw;
+  });
+
+  if (activeCfg.mode === "assessment") {
+    const avg = normalizedValues.length ? (normalizedValues.reduce((a, b) => a + b, 0) / normalizedValues.length).toFixed(1) : "0";
+    if ($("behPositiveLabel")) $("behPositiveLabel").textContent = `Average Score (/ ${activeCfg.behMax})`;
+    $("behPositivePts").textContent = `${avg} / ${activeCfg.behMax}`;
+  } else {
+    const posPts = filtered.filter((b) => Number(b.points || 0) > 0).reduce((n, b) => n + Number(b.points || 0), 0);
+    if ($("behPositiveLabel")) $("behPositiveLabel").textContent = "Positive Merit Points";
+    $("behPositivePts").textContent = `+${posPts}`;
+  }
 
   const byStudent = new Map();
   filtered.forEach((b) => {
     const sid = String(b.student_id);
-    const cur = byStudent.get(sid) || { id: sid, pts: 0, neg: 0, st: stuMap.get(sid), name: b.student_name };
-    cur.pts += Number(b.points || 0);
+    const recMax = Number(b.max_scale || b.scale_max || activeCfg.behMax) || activeCfg.behMax;
+    const raw = Number(b.points ?? b.score ?? 0);
+    const scaled = activeCfg.mode === "assessment" ? (raw / recMax) * activeCfg.behMax : raw;
+    const cur = byStudent.get(sid) || { id: sid, total: 0, count: 0, neg: 0, st: stuMap.get(sid), name: b.student_name };
+    cur.total += scaled;
+    cur.count += 1;
     if (["D", "E"].includes(String(b.grade || "").toUpperCase())) cur.neg++;
     byStudent.set(sid, cur);
   });
-  const leaders = [...byStudent.values()].sort((a, b) => b.pts - a.pts);
-  const riskCount = leaders.filter((x) => x.pts < 0 || x.neg >= 2).length;
+  const leaders = [...byStudent.values()].map((x) => ({
+    ...x,
+    metric: activeCfg.mode === "assessment" && x.count ? x.total / x.count : x.total
+  })).sort((a, b) => b.metric - a.metric);
+
+  const riskCount = leaders.filter((x) => activeCfg.mode === "assessment" ? (x.metric < activeCfg.behMax * 0.5 || x.neg >= 2) : (x.metric < 0 || x.neg >= 2)).length;
 
   $("behTotalCount").textContent = filtered.length;
-  $("behPositivePts").textContent = `+${posPts}`;
   $("behNegativeCount").textContent = negCount;
   $("behRiskCount").textContent = riskCount;
 
-  $("behLedgerTable").innerHTML = filtered.length ? filtered.slice(0, 60).map((b) => {
+  $("behLedgerTable").innerHTML = filtered.length ? filtered.slice(0, 80).map((b) => {
     const st = stuMap.get(String(b.student_id));
     const name = st ? `${st.first_name} ${st.last_name}` : (b.student_name || "Student");
-    const g = String(b.grade || "C").toUpperCase();
+    const recCfg = getActiveScales(b.school_id || sf);
+    const recMax = Number(b.max_scale || b.scale_max || recCfg.behMax) || recCfg.behMax;
+    const raw = Number(b.points ?? b.score ?? 0);
+    const g = String(b.grade || scoreToGrade(raw, recMax, recCfg.mode)).toUpperCase();
     const cls = ["A", "B"].includes(g) ? "ok" : ["D", "E"].includes(g) ? "err" : "";
+    const scoreBadge = recCfg.mode === "assessment" ? `${raw} / ${recMax}` : `${raw >= 0 ? "+" : ""}${raw}`;
     return `
       <tr>
         <td class="muted">${b.created_at ? new Date(b.created_at).toLocaleDateString() : "Today"}</td>
-        <td><strong>${safe(name)}</strong></td>
+        <td><strong>${safe(name)}</strong>${b.term ? `<div class="muted">${safe(b.term)}</div>` : ""}</td>
         <td>${safe(b.category || "Conduct")}</td>
         <td><span class="badge ${cls}">${safe(g)}</span></td>
-        <td class="font-mono">${Number(b.points || 0) >= 0 ? "+" : ""}${Number(b.points || 0)}</td>
+        <td class="font-mono"><strong>${safe(scoreBadge)}</strong></td>
         <td>${safe(b.notes || b.reason || "—")}</td>
+        <td>
+          <div style="display:flex;gap:6px">
+            <button class="small-btn" type="button" onclick="openBehaviourModal('${safe(b.id)}')">Edit</button>
+            <button class="small-btn danger-btn" type="button" onclick="deleteBehaviourRecord('${safe(b.id)}')">Remove</button>
+          </div>
+        </td>
       </tr>
     `;
-  }).join("") : '<tr><td colspan="6" class="empty">No behaviour records yet. Click "+ Record Behaviour" to log an observation.</td></tr>';
+  }).join("") : '<tr><td colspan="7" class="empty">No behaviour records yet. Click "+ Record Behaviour" to log an assessment.</td></tr>';
 
   $("behLeaderboardTable").innerHTML = leaders.length ? leaders.slice(0, 20).map((x, idx) => {
     const name = x.st ? `${x.st.first_name} ${x.st.last_name}` : (x.name || "Student");
-    const risk = x.pts < 0 || x.neg >= 2;
+    const risk = activeCfg.mode === "assessment" ? (x.metric < activeCfg.behMax * 0.5 || x.neg >= 2) : (x.metric < 0 || x.neg >= 2);
+    const metricText = activeCfg.mode === "assessment" ? `${x.metric.toFixed(1)} / ${activeCfg.behMax}` : `${x.metric >= 0 ? "+" : ""}${x.metric}`;
     return `
       <tr>
         <td>${idx + 1}</td>
         <td><strong>${safe(name)}</strong></td>
-        <td class="font-mono"><strong>${x.pts >= 0 ? "+" : ""}${x.pts}</strong></td>
+        <td class="font-mono"><strong>${safe(metricText)}</strong></td>
         <td>${x.neg}</td>
         <td><span class="badge ${risk ? "err" : "ok"}">${risk ? "Review Needed" : "Good Standing"}</span></td>
       </tr>
@@ -3321,48 +4173,113 @@ function renderBehaviourDashboard() {
 
 ["behSearchInput", "behSchoolFilter", "behGradeFilter"].forEach((id) => $(id)?.addEventListener("input", renderBehaviourDashboard));
 
-$("openBehaviourModalBtn")?.addEventListener("click", () => {
+window.openBehaviourModal = (editId = "") => {
   populateSchoolSelects();
+  syncDynamicTermSelects?.();
+  $("behaviourForm").reset();
+  $("behEditId").value = editId || "";
+  if (editId) {
+    const rec = behaviourCache.find((x) => String(x.id) === String(editId));
+    if (rec) {
+      $("behSchoolSelect").value = rec.school_id || "";
+      $("behSchoolSelect").dispatchEvent(new Event("change"));
+      $("behStudentSelect").value = rec.student_id || "";
+      if ($("behTermSelect") && rec.term) $("behTermSelect").value = rec.term;
+      $("behCategory").value = rec.category || "Academic Excellence";
+      $("behPoints").value = rec.points ?? rec.score ?? 0;
+      $("behGrade").value = String(rec.grade || "B").toUpperCase();
+      $("behNotes").value = rec.notes || rec.reason || "";
+    }
+  } else {
+    const cfg = getActiveScales($("behSchoolFilter")?.value || "");
+    $("behGrade").value = "A";
+    $("behPoints").value = gradeDefaultScore("A", cfg.behMax, cfg.mode);
+  }
+  updateScaleBandPreview();
   $("behaviourModal").classList.add("show");
-});
+};
+
+$("openBehaviourModalBtn")?.addEventListener("click", () => window.openBehaviourModal(""));
 function closeBehaviourModal() { $("behaviourModal").classList.remove("show"); }
 
 $("behSchoolSelect")?.addEventListener("change", function () {
   const list = studentsCache.filter((s) => String(s.school_id) === String(this.value));
   $("behStudentSelect").innerHTML = '<option value="">Select student</option>' + list.map((s) => `<option value="${safe(s.id)}">${safe(s.first_name + " " + s.last_name)}</option>`).join("");
+  updateScaleBandPreview();
 });
 $("behGrade")?.addEventListener("change", function () {
-  const map = { A: 10, B: 5, C: 0, D: -5, E: -10 };
-  $("behPoints").value = map[this.value] ?? 0;
+  const cfg = getActiveScales($("behSchoolSelect")?.value || "");
+  $("behPoints").value = gradeDefaultScore(this.value, cfg.behMax, cfg.mode);
+});
+$("behPoints")?.addEventListener("input", function () {
+  const cfg = getActiveScales($("behSchoolSelect")?.value || "");
+  $("behGrade").value = scoreToGrade(this.value, cfg.behMax, cfg.mode);
 });
 
 $("behaviourForm")?.addEventListener("submit", async (e) => {
   e.preventDefault();
+  const editId = $("behEditId")?.value || "";
   const sid = $("behSchoolSelect").value, stId = $("behStudentSelect").value;
   const st = studentsCache.find((s) => String(s.id) === String(stId));
-  const row = {
+  const cfg = getActiveScales(sid);
+  const pts = Number($("behPoints").value);
+  const term = $("behTermSelect")?.value || "Term 1";
+  const baseRow = {
     school_id: sid,
     student_id: stId,
     category: $("behCategory").value,
-    grade: $("behGrade").value,
-    points: Number($("behPoints").value),
-    notes: $("behNotes").value.trim(),
-    created_at: new Date().toISOString()
+    grade: $("behGrade").value || scoreToGrade(pts, cfg.behMax, cfg.mode),
+    points: pts,
+    notes: $("behNotes").value.trim()
   };
-  const { error } = await supabaseClient.from("behaviour_records").insert(row);
-  if (error) {
-    const local = JSON.parse(localStorage.getItem("accessug_behaviour_local") || "[]");
-    local.unshift({ ...row, id: "beh_" + Date.now(), student_name: st ? `${st.first_name} ${st.last_name}` : "Student" });
-    localStorage.setItem("accessug_behaviour_local", JSON.stringify(local));
+  const extRow = { ...baseRow, max_scale: cfg.behMax, term, created_at: new Date().toISOString() };
+
+  let savedRemote = false;
+  if (editId && !String(editId).startsWith("beh_")) {
+    let upd = await supabaseClient.from("behaviour_records").update(extRow).eq("id", editId);
+    if (upd.error) upd = await supabaseClient.from("behaviour_records").update(baseRow).eq("id", editId);
+    savedRemote = !upd.error;
+  } else if (!editId) {
+    let ins = await supabaseClient.from("behaviour_records").insert(extRow);
+    if (ins.error) ins = await supabaseClient.from("behaviour_records").insert({ ...baseRow, created_at: extRow.created_at });
+    savedRemote = !ins.error;
   }
-  logAudit("Behaviour Recorded", st ? `${st.first_name} ${st.last_name}` : stId, `Grade ${row.grade} (${row.points} pts)`);
+
+  const local = JSON.parse(localStorage.getItem("accessug_behaviour_local") || "[]");
+  if (editId) {
+    const idx = local.findIndex((x) => String(x.id) === String(editId));
+    if (idx >= 0) local[idx] = { ...local[idx], ...extRow };
+    else if (!savedRemote) local.unshift({ ...extRow, id: editId, student_name: st ? `${st.first_name} ${st.last_name}` : "Student" });
+  } else if (!savedRemote) {
+    local.unshift({ ...extRow, id: "beh_" + Date.now(), student_name: st ? `${st.first_name} ${st.last_name}` : "Student" });
+  }
+  localStorage.setItem("accessug_behaviour_local", JSON.stringify(local));
+
+  logAudit(editId ? "Behaviour Updated" : "Behaviour Recorded", st ? `${st.first_name} ${st.last_name}` : stId, `Grade ${baseRow.grade} (${pts}/${cfg.behMax})`);
   toast("Behaviour record saved.");
   closeBehaviourModal();
   await loadBehaviourRecords();
 });
 
+window.deleteBehaviourRecord = async (id) => {
+  if (armedDeleteBehId !== id) {
+    armedDeleteBehId = id;
+    toast("Click Remove again within 5 seconds to delete this behaviour record.");
+    setTimeout(() => { if (armedDeleteBehId === id) armedDeleteBehId = null; }, 5000);
+    return;
+  }
+  armedDeleteBehId = null;
+  if (!String(id).startsWith("beh_")) {
+    await supabaseClient.from("behaviour_records").delete().eq("id", id).then(() => {}).catch(() => {});
+  }
+  const local = JSON.parse(localStorage.getItem("accessug_behaviour_local") || "[]").filter((x) => String(x.id) !== String(id));
+  localStorage.setItem("accessug_behaviour_local", JSON.stringify(local));
+  toast("Behaviour record removed.");
+  await loadBehaviourRecords();
+};
+
 function exportBehaviourCsv() {
-  const csv = ["Date,StudentID,Category,Grade,Points,Notes", ...behaviourCache.map((b) => `"${b.created_at || ""}","${b.student_id}","${b.category || ""}","${b.grade || ""}","${b.points || 0}","${String(b.notes || "").replace(/"/g, '""')}"`)].join("\n");
+  const csv = ["Date,StudentID,Term,Category,Grade,Score,MaxScale,Notes", ...behaviourCache.map((b) => `"${b.created_at || ""}","${b.student_id}","${b.term || ""}","${b.category || ""}","${b.grade || ""}","${b.points || 0}","${b.max_scale || 20}","${String(b.notes || "").replace(/"/g, '""')}"`)].join("\n");
   downloadCsv("accessug-behaviour-ledger.csv", csv);
 }
 
@@ -3736,8 +4653,199 @@ $("inlineBroadcastForm")?.addEventListener("submit", async (e) => {
 });
 
 /* =========================
-   ACADEMICS & TIMETABLE STUDIO
+   ACADEMIC TERMS (SUPABASE) & ACADEMICS ANALYTICS
 ========================= */
+let armedDeleteTermId = null;
+
+async function loadAcademicTerms() {
+  let remoteRows = null;
+  try {
+    const res = await supabaseClient.from("academic_terms").select("*, schools(name)").order("academic_year", { ascending: false }).order("term_number", { ascending: true });
+    if (!res.error && Array.isArray(res.data)) remoteRows = res.data;
+  } catch { /* fallback to local terms cache */ }
+
+  const localRows = JSON.parse(localStorage.getItem("accessug_academic_terms") || "[]");
+  if (remoteRows) {
+    const localById = new Map(localRows.map((x) => [String(x.id), x]));
+    const merged = remoteRows.map((r) => ({ ...(localById.get(String(r.id)) || {}), ...r }));
+    const remoteIds = new Set(remoteRows.map((x) => String(x.id)));
+    academicTermsCache = [...merged, ...localRows.filter((x) => String(x.id).startsWith("term_") && !remoteIds.has(String(x.id)))];
+  } else {
+    academicTermsCache = localRows;
+  }
+  localStorage.setItem("accessug_academic_terms", JSON.stringify(academicTermsCache));
+
+  const yrEl = $("termsYearFilter");
+  if (yrEl) {
+    const curY = new Date().getFullYear();
+    const years = [...new Set([curY - 1, curY, curY + 1, ...academicTermsCache.map((t) => Number(t.academic_year)).filter(Boolean)])].sort((a, b) => b - a);
+    const prev = yrEl.value;
+    yrEl.innerHTML = '<option value="">All Years</option>' + years.map((y) => `<option value="${y}">${y}</option>`).join("");
+    if (prev) yrEl.value = prev;
+  }
+  renderAcademicTermsTable();
+  syncDynamicTermSelects();
+}
+
+function renderAcademicTermsTable() {
+  const tbody = $("academicTermsTableBody");
+  if (!tbody) return;
+  const sf = $("termsSchoolFilter")?.value || "";
+  const yf = $("termsYearFilter")?.value || "";
+  const schMap = new Map(schoolsCache.map((s) => [String(s.id), s.name]));
+
+  const rows = academicTermsCache.filter((t) =>
+    (!sf || String(t.school_id) === String(sf)) &&
+    (!yf || String(t.academic_year) === String(yf))
+  );
+
+  tbody.innerHTML = rows.length ? rows.map((t) => {
+    const schName = t.schools?.name || schMap.get(String(t.school_id)) || "School";
+    return `
+      <tr>
+        <td><strong>${safe(t.name || `Term ${t.term_number || 1}`)}</strong></td>
+        <td class="font-mono">${safe(t.term_number || 1)}</td>
+        <td>${safe(schName)}</td>
+        <td>${safe(t.academic_year || "—")}</td>
+        <td class="muted">${safe(t.start_date || "—")}</td>
+        <td class="muted">${safe(t.end_date || "—")}</td>
+        <td><span class="badge ${t.is_current ? "ok" : ""}">${t.is_current ? "Current Active" : "Scheduled"}</span></td>
+        <td>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            ${!t.is_current ? `<button class="small-btn" type="button" onclick="setCurrentAcademicTerm('${safe(t.id)}')">Set Current</button>` : ""}
+            <button class="small-btn" type="button" onclick="openAcademicTermModal('${safe(t.id)}')">Edit</button>
+            <button class="small-btn danger-btn" type="button" onclick="deleteAcademicTerm('${safe(t.id)}')">Remove</button>
+          </div>
+        </td>
+      </tr>
+    `;
+  }).join("") : '<tr><td colspan="8" class="empty">No academic terms found. Click "+ Add Academic Term" to configure Supabase terms.</td></tr>';
+}
+
+function syncDynamicTermSelects() {
+  const baseTerms = academicTermsCache.length
+    ? [...new Set(academicTermsCache.map((t) => t.name || `Term ${t.term_number || 1}`))]
+    : ["Term 1", "Term 2", "Term 3"];
+  const currentTermName = academicTermsCache.find((t) => t.is_current)?.name || baseTerms[0] || "Term 1";
+
+  ["ttTermSelect", "ttFormTerm", "behTermSelect", "rcTermSelect"].forEach((id) => {
+    const el = $(id);
+    if (!el) return;
+    const prev = el.value;
+    el.innerHTML = baseTerms.map((name) => `<option value="${safe(name)}">${safe(name)}</option>`).join("");
+    el.value = prev && baseTerms.includes(prev) ? prev : currentTermName;
+  });
+  if ($("acadTermSelect")) {
+    const prev = $("acadTermSelect").value;
+    $("acadTermSelect").innerHTML = '<option value="">All Terms</option>' + baseTerms.map((name) => `<option value="${safe(name)}">${safe(name)}</option>`).join("");
+    if (prev && baseTerms.includes(prev)) $("acadTermSelect").value = prev;
+  }
+}
+
+window.openAcademicTermModal = (editId = "") => {
+  populateSchoolSelects();
+  $("academicTermForm").reset();
+  $("termEditId").value = editId || "";
+  $("termYearInput").value = new Date().getFullYear();
+  if (editId) {
+    const t = academicTermsCache.find((x) => String(x.id) === String(editId));
+    if (t) {
+      $("termModalTitle").textContent = "Edit Academic Term";
+      $("termSchoolSelect").value = t.school_id || "";
+      $("termYearInput").value = t.academic_year || new Date().getFullYear();
+      $("termNumberInput").value = t.term_number || 1;
+      $("termNameInput").value = t.name || `Term ${t.term_number || 1}`;
+      $("termStartDateInput").value = t.start_date || "";
+      $("termEndDateInput").value = t.end_date || "";
+      $("termIsCurrentInput").checked = Boolean(t.is_current);
+    }
+  } else {
+    $("termModalTitle").textContent = "Add Academic Term";
+    if ($("termsSchoolFilter")?.value) $("termSchoolSelect").value = $("termsSchoolFilter").value;
+  }
+  $("academicTermModal").classList.add("show");
+};
+function closeAcademicTermModal() { $("academicTermModal").classList.remove("show"); }
+
+$("openTermModalBtn")?.addEventListener("click", () => window.openAcademicTermModal(""));
+$("refreshTermsBtn")?.addEventListener("click", async () => { await loadAcademicTerms(); toast("Academic terms synced with Supabase."); });
+["termsSchoolFilter", "termsYearFilter"].forEach((id) => $(id)?.addEventListener("change", renderAcademicTermsTable));
+
+window.setCurrentAcademicTerm = async (id) => {
+  const target = academicTermsCache.find((x) => String(x.id) === String(id));
+  if (!target) return;
+  academicTermsCache.forEach((t) => {
+    if (String(t.school_id) === String(target.school_id)) t.is_current = String(t.id) === String(id);
+  });
+  localStorage.setItem("accessug_academic_terms", JSON.stringify(academicTermsCache));
+  await supabaseClient.from("academic_terms").update({ is_current: false }).eq("school_id", target.school_id).then(() => {}).catch(() => {});
+  await supabaseClient.from("academic_terms").update({ is_current: true }).eq("id", id).then(() => {}).catch(() => {});
+  renderAcademicTermsTable();
+  syncDynamicTermSelects();
+  toast(`${target.name || "Term"} set as Current Active Term.`);
+};
+
+window.deleteAcademicTerm = async (id) => {
+  if (armedDeleteTermId !== id) {
+    armedDeleteTermId = id;
+    toast("Click Remove again within 5 seconds to delete this academic term.");
+    setTimeout(() => { if (armedDeleteTermId === id) armedDeleteTermId = null; }, 5000);
+    return;
+  }
+  armedDeleteTermId = null;
+  if (!String(id).startsWith("term_")) {
+    await supabaseClient.from("academic_terms").delete().eq("id", id).then(() => {}).catch(() => {});
+  }
+  academicTermsCache = academicTermsCache.filter((t) => String(t.id) !== String(id));
+  localStorage.setItem("accessug_academic_terms", JSON.stringify(academicTermsCache));
+  renderAcademicTermsTable();
+  syncDynamicTermSelects();
+  toast("Academic term removed.");
+};
+
+$("academicTermForm")?.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const editId = $("termEditId").value;
+  const schoolId = $("termSchoolSelect").value;
+  const year = Number($("termYearInput").value);
+  const num = Number($("termNumberInput").value);
+  const name = $("termNameInput").value.trim() || `Term ${num}`;
+  const isCurrent = $("termIsCurrentInput").checked;
+  const basePayload = { school_id: schoolId, academic_year: year, term_number: num, name };
+  const extPayload = {
+    ...basePayload,
+    start_date: $("termStartDateInput").value || null,
+    end_date: $("termEndDateInput").value || null,
+    is_current: isCurrent
+  };
+
+  if (isCurrent) {
+    await supabaseClient.from("academic_terms").update({ is_current: false }).eq("school_id", schoolId).then(() => {}).catch(() => {});
+    academicTermsCache.forEach((t) => { if (String(t.school_id) === String(schoolId)) t.is_current = false; });
+  }
+
+  let savedRow = null;
+  if (editId && !String(editId).startsWith("term_")) {
+    let res = await supabaseClient.from("academic_terms").update(extPayload).eq("id", editId).select().maybeSingle();
+    if (res.error) res = await supabaseClient.from("academic_terms").update(basePayload).eq("id", editId).select().maybeSingle();
+    savedRow = res.data || { ...extPayload, id: editId };
+  } else {
+    let res = await supabaseClient.from("academic_terms").insert(extPayload).select().maybeSingle();
+    if (res.error) res = await supabaseClient.from("academic_terms").insert(basePayload).select().maybeSingle();
+    savedRow = res.data ? { ...extPayload, ...res.data } : { ...extPayload, id: editId || "term_" + Date.now() };
+  }
+
+  const localIdx = academicTermsCache.findIndex((t) => String(t.id) === String(savedRow.id));
+  if (localIdx >= 0) academicTermsCache[localIdx] = { ...academicTermsCache[localIdx], ...extPayload, ...savedRow };
+  else academicTermsCache.unshift({ ...extPayload, ...savedRow });
+  localStorage.setItem("accessug_academic_terms", JSON.stringify(academicTermsCache));
+
+  closeAcademicTermModal();
+  logAudit(editId ? "Academic Term Updated" : "Academic Term Added", name, `${year}`);
+  toast(`Saved ${name} (${year}).`);
+  await loadAcademicTerms();
+});
+
 async function loadAcademicsView() {
   const yrSel = $("acadYearSelect");
   if (!yrSel.options.length) {
@@ -3746,24 +4854,38 @@ async function loadAcademicsView() {
     yrSel.value = y;
   }
   const sid = $("acadSchoolSelect").value;
+  const termFilter = $("acadTermSelect")?.value || "";
+  const scales = getActiveScales(sid);
+  if ($("acadActiveScaleLabel")) $("acadActiveScaleLabel").textContent = `out of ${scales.acadMax}`;
+
   const cls = sid ? classesCache.filter((c) => String(c.school_id) === String(sid)) : classesCache;
   $("acadClassCount").textContent = cls.length;
   const { data: subs } = await supabaseClient.from("subjects").select("id,name");
   $("acadSubjectCount").textContent = (subs || []).length;
-  let q = supabaseClient.from("exam_results").select("*").limit(200);
+  let q = supabaseClient.from("exam_results").select("*").limit(250);
   if (sid) q = q.eq("school_id", sid);
   const res = await q;
-  const rows = res.data || [];
+  let rows = res.data || [];
+  if (termFilter) {
+    rows = rows.filter((r) => !r.term || String(r.term).toLowerCase() === termFilter.toLowerCase());
+  }
   $("acadResultCount").textContent = rows.length;
-  const avg = rows.length ? (rows.reduce((n, r) => n + Number(r.score || r.marks || 0), 0) / rows.length).toFixed(1) + "%" : "—";
-  $("acadAvgScore").textContent = avg;
+  const avgScaled = rows.length
+    ? (rows.reduce((n, r) => {
+        const raw = Number(r.score || r.marks || 0);
+        const rawMax = Number(r.max_score || 100) || 100;
+        return n + (raw / rawMax) * scales.acadMax;
+      }, 0) / rows.length).toFixed(1)
+    : null;
+  $("acadAvgScore").textContent = avgScaled !== null ? `${avgScaled} / ${scales.acadMax}` : "—";
   $("academicsTableWrap").innerHTML = cls.length ? `
-    <table><thead><tr><th>Class</th><th>Academic Year</th><th>School</th><th>Status</th></tr></thead>
-    <tbody>${cls.slice(0, 40).map((c) => `<tr><td><strong>${safe(classLabel(c))}</strong></td><td>${safe(c.academic_year || "—")}</td><td>${safe(schoolsCache.find((s) => String(s.id) === String(c.school_id))?.name || "—")}</td><td><span class="badge ok">${safe(c.status || "Active")}</span></td></tr>`).join("")}</tbody></table>
+    <table><thead><tr><th>Class</th><th>Academic Year</th><th>School</th><th>Scale</th><th>Status</th></tr></thead>
+    <tbody>${cls.slice(0, 40).map((c) => `<tr><td><strong>${safe(classLabel(c))}</strong></td><td>${safe(c.academic_year || "—")}</td><td>${safe(schoolsCache.find((s) => String(s.id) === String(c.school_id))?.name || "—")}</td><td class="font-mono">/ ${scales.acadMax}</td><td><span class="badge ok">${safe(c.status || "Active")}</span></td></tr>`).join("")}</tbody></table>
   ` : '<div class="empty">No classes found.</div>';
 }
 $("refreshAcademicsBtn")?.addEventListener("click", loadAcademicsView);
 $("acadSchoolSelect")?.addEventListener("change", loadAcademicsView);
+$("acadTermSelect")?.addEventListener("change", loadAcademicsView);
 
 const TT_DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
 const TT_PERIODS = [
@@ -4092,6 +5214,741 @@ $("ttExportCsvBtn")?.addEventListener("click", () => {
   )].join("\n");
   downloadCsv(`timetable-${cls || "all"}.csv`, csv);
 });
+
+/* =========================
+   OFFICIAL SCHOOL CALENDAR
+========================= */
+let calViewDate = new Date();
+let armedDeleteCalId = null;
+
+function switchTimetableCalendarTab(tab) {
+  document.querySelectorAll("#ttCalTabs [data-tt-tab]").forEach((b) => b.classList.toggle("active", b.dataset.ttTab === tab));
+  $("ttPaneTimetable")?.classList.toggle("hidden", tab !== "timetable");
+  $("ttPaneCalendar")?.classList.toggle("hidden", tab !== "calendar");
+  if (tab === "calendar") renderOfficialCalendar();
+}
+document.querySelectorAll("#ttCalTabs [data-tt-tab]").forEach((b) => {
+  b.addEventListener("click", () => switchTimetableCalendarTab(b.dataset.ttTab));
+});
+
+async function initCalendarModule() {
+  populateSchoolSelects();
+  try {
+    const { data, error } = await supabaseClient.from("school_calendar_events").select("*").order("start_date", { ascending: true }).limit(300);
+    if (!error && Array.isArray(data)) {
+      const localOnly = officialCalendarEvents.filter((e) => String(e.id).startsWith("cal_"));
+      const remoteIds = new Set(data.map((x) => String(x.id)));
+      officialCalendarEvents = [...data, ...localOnly.filter((x) => !remoteIds.has(String(x.id)))];
+      localStorage.setItem("accessug_official_calendar", JSON.stringify(officialCalendarEvents));
+    }
+  } catch { /* optional table; local cache preserved */ }
+  renderOfficialCalendar();
+}
+
+function renderOfficialCalendar() {
+  const grid = $("calGrid");
+  if (!grid) return;
+  const year = calViewDate.getFullYear();
+  const month = calViewDate.getMonth();
+  const monthName = calViewDate.toLocaleString("en-US", { month: "long", year: "numeric" });
+  if ($("calMonthLabel")) $("calMonthLabel").textContent = monthName;
+
+  const sf = $("calSchoolFilter")?.value || "";
+  const visibleEvents = officialCalendarEvents.filter((ev) => !sf || !ev.school_id || String(ev.school_id) === String(sf));
+
+  const firstDay = new Date(year, month, 1);
+  const startDow = (firstDay.getDay() + 6) % 7; // Mon=0..Sun=6
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const prevDays = new Date(year, month, 0).getDate();
+  const todayIso = new Date().toISOString().slice(0, 10);
+
+  const cells = [];
+  for (let i = startDow - 1; i >= 0; i--) {
+    const d = new Date(year, month - 1, prevDays - i);
+    cells.push({ dateStr: d.toISOString().slice(0, 10), dayNum: d.getDate(), outside: true });
+  }
+  for (let d = 1; d <= daysInMonth; d++) {
+    const iso = `${year}-${String(month + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+    cells.push({ dateStr: iso, dayNum: d, outside: false });
+  }
+  while (cells.length % 7 !== 0) {
+    const nextIdx = cells.length - (startDow + daysInMonth) + 1;
+    const d = new Date(year, month + 1, nextIdx);
+    cells.push({ dateStr: d.toISOString().slice(0, 10), dayNum: d.getDate(), outside: true });
+  }
+
+  const head = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d) => `<div class="cal-dow">${d}</div>`).join("");
+  const body = cells.map((c) => {
+    const dayEvs = visibleEvents.filter((ev) => {
+      const s = String(ev.start_date || "").slice(0, 10);
+      const e = String(ev.end_date || ev.start_date || "").slice(0, 10);
+      return c.dateStr >= s && c.dateStr <= e;
+    });
+    return `
+      <div class="cal-day ${c.outside ? "outside" : ""} ${c.dateStr === todayIso ? "today" : ""}" onclick="openCalendarModal('${c.dateStr}')">
+        <div class="cal-day-num"><span>${c.dayNum}</span><span style="opacity:.5;font-size:10px">+</span></div>
+        ${dayEvs.slice(0, 3).map((ev) => `<button type="button" class="cal-pill ${safe(ev.category || "school_day")}" onclick="event.stopPropagation();openCalendarModal('${c.dateStr}','${safe(ev.id)}')">${safe(ev.title)}</button>`).join("")}
+        ${dayEvs.length > 3 ? `<div class="muted" style="font-size:10px">+${dayEvs.length - 3} more</div>` : ""}
+      </div>
+    `;
+  }).join("");
+  grid.innerHTML = head + body;
+
+  const tbody = $("calEventsTableBody");
+  if (tbody) {
+    const schMap = new Map(schoolsCache.map((s) => [String(s.id), s.name]));
+    const sorted = [...visibleEvents].sort((a, b) => String(a.start_date || "").localeCompare(String(b.start_date || "")));
+    tbody.innerHTML = sorted.length ? sorted.map((ev) => `
+      <tr>
+        <td class="font-mono"><strong>${safe(ev.start_date || "")}</strong>${ev.end_date && ev.end_date !== ev.start_date ? ` → ${safe(ev.end_date)}` : ""}</td>
+        <td><strong>${safe(ev.title)}</strong>${ev.description ? `<div class="muted">${safe(ev.description)}</div>` : ""}</td>
+        <td><span class="badge">${safe(ev.category || "school_day")}</span></td>
+        <td>${safe(ev.school_id ? (schMap.get(String(ev.school_id)) || "Selected School") : "All Schools")}</td>
+        <td><span class="badge ${ev.visible_to_all !== false ? "ok" : ""}">${ev.visible_to_all !== false ? "Everyone (Official)" : "Internal"}</span></td>
+        <td>
+          <div style="display:flex;gap:6px">
+            <button class="small-btn" type="button" onclick="openCalendarModal('${safe(ev.start_date)}','${safe(ev.id)}')">Edit</button>
+            <button class="small-btn danger-btn" type="button" onclick="deleteCalendarEvent('${safe(ev.id)}')">Remove</button>
+          </div>
+        </td>
+      </tr>
+    `).join("") : '<tr><td colspan="6" class="empty">No official school days marked yet. Click any calendar cell above to add one.</td></tr>';
+  }
+}
+
+$("calPrevBtn")?.addEventListener("click", () => { calViewDate.setMonth(calViewDate.getMonth() - 1); renderOfficialCalendar(); });
+$("calNextBtn")?.addEventListener("click", () => { calViewDate.setMonth(calViewDate.getMonth() + 1); renderOfficialCalendar(); });
+$("calTodayBtn")?.addEventListener("click", () => { calViewDate = new Date(); renderOfficialCalendar(); });
+$("calSchoolFilter")?.addEventListener("change", renderOfficialCalendar);
+$("calAddEventBtn")?.addEventListener("click", () => window.openCalendarModal(new Date().toISOString().slice(0, 10)));
+
+window.openCalendarModal = (dateStr = "", editId = "") => {
+  populateSchoolSelects();
+  $("calendarEventForm").reset();
+  $("calEditId").value = editId || "";
+  $("calDeleteModalBtn").classList.toggle("hidden", !editId);
+  if (editId) {
+    const ev = officialCalendarEvents.find((x) => String(x.id) === String(editId));
+    if (ev) {
+      $("calModalTitle").textContent = "Edit Official School Day";
+      $("calTitleInput").value = ev.title || "";
+      $("calCategorySelect").value = ev.category || "school_day";
+      $("calSchoolSelect").value = ev.school_id || "";
+      $("calStartDateInput").value = String(ev.start_date || dateStr).slice(0, 10);
+      $("calEndDateInput").value = String(ev.end_date || ev.start_date || dateStr).slice(0, 10);
+      $("calDescriptionInput").value = ev.description || "";
+      $("calVisibleAllInput").checked = ev.visible_to_all !== false;
+      $("calBroadcastInput").checked = false;
+      $("calDeleteModalBtn").onclick = () => { void window.deleteCalendarEvent(editId); closeCalendarModal(); };
+    }
+  } else {
+    $("calModalTitle").textContent = "Mark Official School Day";
+    $("calStartDateInput").value = dateStr || new Date().toISOString().slice(0, 10);
+    $("calEndDateInput").value = dateStr || new Date().toISOString().slice(0, 10);
+    if ($("calSchoolFilter")?.value) $("calSchoolSelect").value = $("calSchoolFilter").value;
+  }
+  $("calendarEventModal").classList.add("show");
+};
+function closeCalendarModal() { $("calendarEventModal").classList.remove("show"); }
+
+window.deleteCalendarEvent = async (id) => {
+  if (armedDeleteCalId !== id) {
+    armedDeleteCalId = id;
+    toast("Click Remove again within 5 seconds to delete this official calendar day.");
+    setTimeout(() => { if (armedDeleteCalId === id) armedDeleteCalId = null; }, 5000);
+    return;
+  }
+  armedDeleteCalId = null;
+  if (!String(id).startsWith("cal_")) {
+    await supabaseClient.from("school_calendar_events").delete().eq("id", id).then(() => {}).catch(() => {});
+  }
+  officialCalendarEvents = officialCalendarEvents.filter((x) => String(x.id) !== String(id));
+  localStorage.setItem("accessug_official_calendar", JSON.stringify(officialCalendarEvents));
+  renderOfficialCalendar();
+  toast("Official day removed.");
+};
+
+$("calendarEventForm")?.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const editId = $("calEditId").value;
+  const payload = {
+    title: $("calTitleInput").value.trim(),
+    category: $("calCategorySelect").value,
+    school_id: $("calSchoolSelect").value || null,
+    start_date: $("calStartDateInput").value,
+    end_date: $("calEndDateInput").value || $("calStartDateInput").value,
+    description: $("calDescriptionInput").value.trim() || null,
+    visible_to_all: $("calVisibleAllInput").checked,
+    created_at: new Date().toISOString()
+  };
+
+  let savedId = editId || "cal_" + Date.now();
+  if (editId && !String(editId).startsWith("cal_")) {
+    await supabaseClient.from("school_calendar_events").update(payload).eq("id", editId).then(() => {}).catch(() => {});
+  } else {
+    const ins = await supabaseClient.from("school_calendar_events").insert(payload).select("id").maybeSingle();
+    if (!ins.error && ins.data?.id) savedId = ins.data.id;
+  }
+
+  const record = { ...payload, id: savedId };
+  const idx = officialCalendarEvents.findIndex((x) => String(x.id) === String(editId || savedId));
+  if (idx >= 0) officialCalendarEvents[idx] = record;
+  else officialCalendarEvents.unshift(record);
+  localStorage.setItem("accessug_official_calendar", JSON.stringify(officialCalendarEvents));
+
+  if ($("calBroadcastInput").checked) {
+    await dispatchBroadcast("all", `Official Calendar: ${payload.title}`, `${payload.start_date}${payload.end_date !== payload.start_date ? " to " + payload.end_date : ""} — ${payload.description || "Marked on official school calendar."}`, payload.school_id || "");
+  }
+  closeCalendarModal();
+  renderOfficialCalendar();
+  logAudit("Official Calendar Day Saved", payload.title, payload.start_date);
+  toast(`Saved "${payload.title}" to Official School Calendar.`);
+});
+
+/* =========================
+   REPORT CARD MANAGEMENT & TEMPLATES
+========================= */
+const DEFAULT_REPORT_TEMPLATE = {
+  id: "rc_default_uneb",
+  name: "Standard ACCESS UG Term Report",
+  school_id: "",
+  level: "All Levels",
+  color: "#0b3d82",
+  columns: "BOT, MID, EOT",
+  scale: 0,
+  motto: "Access. Choose. Succeed.",
+  teacher_remark: "Consistent progress shown across assessed competencies.",
+  head_remark: "Good conduct and steady academic focus. Keep it up.",
+  show_behaviour: true,
+  show_attendance: true,
+  show_payment: true,
+  is_default: true
+};
+let armedDeleteRcId = null;
+
+function ensureReportTemplates() {
+  if (!reportTemplatesCache.length) {
+    reportTemplatesCache = [{ ...DEFAULT_REPORT_TEMPLATE }];
+    localStorage.setItem("accessug_report_templates", JSON.stringify(reportTemplatesCache));
+  }
+}
+
+async function initReportCardStudio() {
+  populateSchoolSelects();
+  syncDynamicTermSelects();
+  try {
+    const { data, error } = await supabaseClient.from("report_card_templates").select("*").order("created_at", { ascending: false });
+    if (!error && Array.isArray(data) && data.length) {
+      reportTemplatesCache = data;
+      localStorage.setItem("accessug_report_templates", JSON.stringify(reportTemplatesCache));
+    }
+  } catch { /* optional table; local cache used */ }
+  ensureReportTemplates();
+
+  if ($("rcSchoolSelect") && !$("rcSchoolSelect").value && schoolsCache.length) {
+    $("rcSchoolSelect").value = schoolsCache[0].id;
+  }
+  populateRcStudentSelect();
+  populateRcTemplateSelect();
+  renderReportTemplatesGrid();
+  await renderReportCardPreview();
+}
+
+function populateRcStudentSelect() {
+  const sid = $("rcSchoolSelect")?.value || "";
+  const sel = $("rcStudentSelect");
+  if (!sel) return;
+  const list = sid ? studentsCache.filter((s) => String(s.school_id) === String(sid)) : studentsCache;
+  const prev = sel.value;
+  sel.innerHTML = '<option value="">Select student</option>' + list.map((s) => `<option value="${safe(s.id)}">${safe(s.first_name + " " + s.last_name)} (${safe(s.class_level || "Student")})</option>`).join("");
+  if (prev && list.some((s) => String(s.id) === String(prev))) sel.value = prev;
+  else if (list.length) sel.value = list[0].id;
+}
+
+function populateRcTemplateSelect() {
+  const sel = $("rcTemplateSelect");
+  if (!sel) return;
+  const prev = sel.value;
+  const def = reportTemplatesCache.find((t) => t.is_default) || reportTemplatesCache[0];
+  sel.innerHTML = reportTemplatesCache.map((t) => `<option value="${safe(t.id)}">${safe(t.name)}${t.is_default ? " (Default)" : ""}</option>`).join("");
+  if (prev && reportTemplatesCache.some((t) => String(t.id) === String(prev))) sel.value = prev;
+  else if (def) sel.value = def.id;
+}
+
+function renderReportTemplatesGrid() {
+  const grid = $("rcTemplatesGrid");
+  if (!grid) return;
+  const schMap = new Map(schoolsCache.map((s) => [String(s.id), s.name]));
+  grid.innerHTML = reportTemplatesCache.map((t) => {
+    const scope = t.school_id ? (schMap.get(String(t.school_id)) || "School") : "All Schools";
+    const scaleTxt = Number(t.scale) > 0 ? `Out of ${t.scale}` : `Follows Flexible Scale (/ ${getActiveScales(t.school_id).acadMax})`;
+    return `
+      <article class="card" style="display:flex;flex-direction:column;justify-content:space-between;border-top:4px solid ${safe(t.color || "#0b3d82")}">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
+            <span class="badge ${t.is_default ? "ok" : ""}">${t.is_default ? "Default Synced" : safe(t.level || "All Levels")}</span>
+            <span class="muted">${safe(scope)}</span>
+          </div>
+          <h4>${safe(t.name)}</h4>
+          <p class="muted" style="margin:6px 0">Columns: <strong>${safe(t.columns || "BOT, MID, EOT")}</strong> · ${safe(scaleTxt)}</p>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
+            ${t.show_behaviour ? '<span class="badge">Behaviour</span>' : ""}
+            ${t.show_attendance ? '<span class="badge">Attendance</span>' : ""}
+            ${t.show_payment ? '<span class="badge">Payment Code</span>' : ""}
+          </div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)">
+          ${!t.is_default ? `<button type="button" class="small-btn" onclick="setDefaultRcTemplate('${safe(t.id)}')">Set Default</button>` : ""}
+          <button type="button" class="small-btn" onclick="openRcTemplateModal('${safe(t.id)}')">Edit</button>
+          <button type="button" class="small-btn" onclick="duplicateRcTemplate('${safe(t.id)}')">Duplicate</button>
+          <button type="button" class="small-btn danger-btn" onclick="deleteRcTemplate('${safe(t.id)}')">Remove</button>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+window.openRcTemplateModal = (editId = "") => {
+  populateSchoolSelects();
+  $("rcTemplateForm").reset();
+  $("rcEditId").value = editId || "";
+  if (editId) {
+    const t = reportTemplatesCache.find((x) => String(x.id) === String(editId));
+    if (t) {
+      $("rcModalTitle").textContent = "Edit Report Card Template";
+      $("rcNameInput").value = t.name || "";
+      $("rcTplSchoolSelect").value = t.school_id || "";
+      $("rcLevelSelect").value = t.level || "All Levels";
+      $("rcColorInput").value = t.color || "#0b3d82";
+      $("rcColumnsInput").value = t.columns || "BOT, MID, EOT";
+      $("rcScaleInput").value = Number(t.scale || 0);
+      $("rcMottoInput").value = t.motto || "";
+      $("rcTeacherRemarkInput").value = t.teacher_remark || "";
+      $("rcHeadRemarkInput").value = t.head_remark || "";
+      $("rcShowBehaviourInput").checked = t.show_behaviour !== false;
+      $("rcShowAttendanceInput").checked = t.show_attendance !== false;
+      $("rcShowPaymentInput").checked = t.show_payment !== false;
+      $("rcIsDefaultInput").checked = Boolean(t.is_default);
+    }
+  } else {
+    $("rcModalTitle").textContent = "Create Report Card Template";
+    $("rcShowBehaviourInput").checked = true;
+    $("rcShowAttendanceInput").checked = true;
+    $("rcShowPaymentInput").checked = true;
+  }
+  $("reportTemplateModal").classList.add("show");
+};
+function closeRcTemplateModal() { $("reportTemplateModal").classList.remove("show"); }
+$("openRcTemplateModalBtn")?.addEventListener("click", () => window.openRcTemplateModal(""));
+
+window.setDefaultRcTemplate = async (id) => {
+  reportTemplatesCache.forEach((t) => { t.is_default = String(t.id) === String(id); });
+  localStorage.setItem("accessug_report_templates", JSON.stringify(reportTemplatesCache));
+  await supabaseClient.from("report_card_templates").update({ is_default: false }).neq("id", id).then(() => {}).catch(() => {});
+  await supabaseClient.from("report_card_templates").update({ is_default: true }).eq("id", id).then(() => {}).catch(() => {});
+  populateRcTemplateSelect();
+  renderReportTemplatesGrid();
+  await renderReportCardPreview();
+  toast("Default report card template updated and synced.");
+};
+
+window.duplicateRcTemplate = (id) => {
+  const src = reportTemplatesCache.find((x) => String(x.id) === String(id));
+  if (!src) return;
+  const copy = { ...src, id: "rc_" + Date.now(), name: `${src.name} (Copy)`, is_default: false };
+  reportTemplatesCache.unshift(copy);
+  localStorage.setItem("accessug_report_templates", JSON.stringify(reportTemplatesCache));
+  populateRcTemplateSelect();
+  renderReportTemplatesGrid();
+  toast("Template duplicated.");
+};
+
+window.deleteRcTemplate = async (id) => {
+  if (reportTemplatesCache.length <= 1) { toast("At least one active report card template must remain."); return; }
+  if (armedDeleteRcId !== id) {
+    armedDeleteRcId = id;
+    toast("Click Remove again within 5 seconds to delete this template.");
+    setTimeout(() => { if (armedDeleteRcId === id) armedDeleteRcId = null; }, 5000);
+    return;
+  }
+  armedDeleteRcId = null;
+  if (!String(id).startsWith("rc_")) {
+    await supabaseClient.from("report_card_templates").delete().eq("id", id).then(() => {}).catch(() => {});
+  }
+  reportTemplatesCache = reportTemplatesCache.filter((t) => String(t.id) !== String(id));
+  if (!reportTemplatesCache.some((t) => t.is_default) && reportTemplatesCache[0]) reportTemplatesCache[0].is_default = true;
+  localStorage.setItem("accessug_report_templates", JSON.stringify(reportTemplatesCache));
+  populateRcTemplateSelect();
+  renderReportTemplatesGrid();
+  await renderReportCardPreview();
+  toast("Report card template removed.");
+};
+
+$("rcTemplateForm")?.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const editId = $("rcEditId").value;
+  const isDef = $("rcIsDefaultInput").checked;
+  const payload = {
+    name: $("rcNameInput").value.trim(),
+    school_id: $("rcTplSchoolSelect").value || null,
+    level: $("rcLevelSelect").value,
+    color: $("rcColorInput").value || "#0b3d82",
+    columns: $("rcColumnsInput").value.trim() || "BOT, MID, EOT",
+    scale: Number($("rcScaleInput").value || 0),
+    motto: $("rcMottoInput").value.trim() || "Access. Choose. Succeed.",
+    teacher_remark: $("rcTeacherRemarkInput").value.trim(),
+    head_remark: $("rcHeadRemarkInput").value.trim(),
+    show_behaviour: $("rcShowBehaviourInput").checked,
+    show_attendance: $("rcShowAttendanceInput").checked,
+    show_payment: $("rcShowPaymentInput").checked,
+    is_default: isDef
+  };
+  if (isDef) reportTemplatesCache.forEach((t) => { t.is_default = false; });
+
+  let savedId = editId || "rc_" + Date.now();
+  if (editId && !String(editId).startsWith("rc_")) {
+    await supabaseClient.from("report_card_templates").update(payload).eq("id", editId).then(() => {}).catch(() => {});
+  } else if (!editId) {
+    const ins = await supabaseClient.from("report_card_templates").insert(payload).select("id").maybeSingle();
+    if (!ins.error && ins.data?.id) savedId = ins.data.id;
+  }
+
+  const record = { ...payload, id: savedId };
+  const idx = reportTemplatesCache.findIndex((x) => String(x.id) === String(editId || savedId));
+  if (idx >= 0) reportTemplatesCache[idx] = record;
+  else reportTemplatesCache.unshift(record);
+  localStorage.setItem("accessug_report_templates", JSON.stringify(reportTemplatesCache));
+
+  closeRcTemplateModal();
+  populateRcTemplateSelect();
+  $("rcTemplateSelect").value = savedId;
+  renderReportTemplatesGrid();
+  await renderReportCardPreview();
+  logAudit("Report Template Saved", payload.name, `Columns: ${payload.columns}`);
+  toast(`Report template "${payload.name}" saved & synced.`);
+});
+
+$("rcSyncAllBtn")?.addEventListener("click", async () => {
+  localStorage.setItem("accessug_report_templates", JSON.stringify(reportTemplatesCache));
+  const def = reportTemplatesCache.find((t) => t.is_default) || reportTemplatesCache[0];
+  if (def) {
+    await Promise.allSettled(schoolsCache.map((s) =>
+      supabaseClient.from("school_settings").update({ active_report_template_id: def.id, active_report_template_name: def.name }).eq("school_id", s.id)
+    ));
+  }
+  const el = $("rcNotice");
+  if (el) {
+    el.textContent = `Synced ${reportTemplatesCache.length} template(s) across ${schoolsCache.length} registered schools.`;
+    el.className = "notice show ok";
+  }
+  logAudit("Report Templates Synced", `${schoolsCache.length} schools`, `${reportTemplatesCache.length} templates`);
+  toast("Report card templates synced across schools.");
+});
+
+async function renderReportCardPreview() {
+  const sheet = $("rcPreviewSheet");
+  if (!sheet) return;
+  const sid = $("rcSchoolSelect")?.value || "";
+  const stId = $("rcStudentSelect")?.value || "";
+  const term = $("rcTermSelect")?.value || "Term 1";
+  const tplId = $("rcTemplateSelect")?.value || "";
+  const tpl = reportTemplatesCache.find((t) => String(t.id) === String(tplId)) || reportTemplatesCache[0] || DEFAULT_REPORT_TEMPLATE;
+  const sch = schoolsCache.find((s) => String(s.id) === String(sid));
+  const st = studentsCache.find((s) => String(s.id) === String(stId));
+
+  if (!st) {
+    sheet.innerHTML = '<div class="empty">Register or select a student above to preview a live Report Card.</div>';
+    return;
+  }
+
+  const scales = getActiveScales(sid);
+  const examMax = Number(tpl.scale) > 0 ? Number(tpl.scale) : scales.acadMax;
+  const cols = String(tpl.columns || "BOT, MID, EOT").split(",").map((x) => x.trim()).filter(Boolean);
+
+  let marks = [];
+  try {
+    const res = await supabaseClient.from("exam_results").select("*").eq("student_id", st.id).limit(30);
+    if (!res.error && res.data) marks = res.data;
+  } catch { /* optional query */ }
+
+  const stuBeh = behaviourCache.filter((b) => String(b.student_id) === String(st.id));
+  const behAvgRaw = stuBeh.length
+    ? stuBeh.reduce((n, b) => n + Number(b.points ?? b.score ?? 0), 0) / stuBeh.length
+    : null;
+  const behGrade = behAvgRaw !== null ? scoreToGrade(behAvgRaw, scales.behMax, scales.mode) : "A";
+
+  sheet.innerHTML = `
+    <div class="rc-sheet-head" style="border-bottom-color:${safe(tpl.color || "#0b3d82")}">
+      <div>
+        <h2 style="margin:0;color:${safe(tpl.color || "#0b3d82")}">${safe(sch?.name || "ACCESS UG School")}</h2>
+        <div style="color:#475569;font-size:12px;margin-top:3px">${safe(sch?.district || "Uganda")} · ${safe(tpl.motto || "Access. Choose. Succeed.")}</div>
+      </div>
+      <div style="text-align:right">
+        <strong style="display:block;font-size:14px">${safe(tpl.name)}</strong>
+        <span style="color:#64748b;font-size:12px">${safe(term)} · ${new Date().getFullYear()}</span>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:14px 0;font-size:12.5px">
+      <div><strong>Student:</strong> ${safe(st.first_name + " " + st.last_name)}</div>
+      <div><strong>Student No.:</strong> ${safe(st.student_number || "—")}</div>
+      <div><strong>Class:</strong> ${safe(st.class_level || "—")}</div>
+      ${tpl.show_payment !== false ? `<div><strong>Payment Code:</strong> ${safe(getStudentPaymentCode(st))}</div>` : ""}
+    </div>
+    <table style="width:100%;border-collapse:collapse;margin-top:10px;font-size:12.5px">
+      <thead>
+        <tr style="background:#f1f5f9">
+          <th style="text-align:left;padding:8px;border:1px solid #cbd5e1;color:#0f172a">Subject</th>
+          ${cols.map((c) => `<th style="text-align:center;padding:8px;border:1px solid #cbd5e1;color:#0f172a">${safe(c)} (/ ${examMax})</th>`).join("")}
+          <th style="text-align:center;padding:8px;border:1px solid #cbd5e1;color:#0f172a">Average</th>
+          <th style="text-align:center;padding:8px;border:1px solid #cbd5e1;color:#0f172a">Grade</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${marks.length ? marks.map((m) => {
+          const raw = Number(m.score ?? m.marks ?? 0);
+          const rMax = Number(m.max_score || 100) || 100;
+          const scaled = ((raw / rMax) * examMax).toFixed(1);
+          const gr = m.grade || scoreToGrade(Number(scaled), examMax, "assessment");
+          return `<tr>
+            <td style="padding:8px;border:1px solid #cbd5e1"><strong>${safe(m.subject_name || m.subject || "Subject")}</strong></td>
+            ${cols.map(() => `<td style="text-align:center;padding:8px;border:1px solid #cbd5e1">${safe(scaled)}</td>`).join("")}
+            <td style="text-align:center;padding:8px;border:1px solid #cbd5e1"><strong>${safe(scaled)} / ${examMax}</strong></td>
+            <td style="text-align:center;padding:8px;border:1px solid #cbd5e1"><strong>${safe(gr)}</strong></td>
+          </tr>`;
+        }).join("") : `<tr><td colspan="${cols.length + 3}" style="padding:14px;text-align:center;border:1px solid #cbd5e1;color:#64748b">No exam_results rows recorded for ${safe(st.first_name)} in ${safe(term)} yet — live template structure ready for marks entry.</td></tr>`}
+      </tbody>
+    </table>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:14px;padding:12px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;font-size:12.5px">
+      ${tpl.show_behaviour !== false ? `<div><strong>Behaviour Assessment (${scales.mode === "assessment" ? "Out of " + scales.behMax : "Points"}):</strong> ${behAvgRaw !== null ? `${behAvgRaw.toFixed(1)} / ${scales.behMax}` : "Pending"} · Grade <strong>${safe(behGrade)}</strong></div>` : ""}
+      ${tpl.show_attendance !== false ? `<div><strong>Attendance Status:</strong> Tracked via Daily QR &amp; GPS</div>` : ""}
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px;font-size:12.5px">
+      <div style="padding:10px;border:1px solid #cbd5e1;border-radius:8px"><strong>Class Teacher Remark:</strong><div style="margin-top:4px;color:#334155">${safe(tpl.teacher_remark || "")}</div></div>
+      <div style="padding:10px;border:1px solid #cbd5e1;border-radius:8px"><strong>Head Teacher Remark:</strong><div style="margin-top:4px;color:#334155">${safe(tpl.head_remark || "")}</div></div>
+    </div>
+  `;
+}
+
+$("rcSchoolSelect")?.addEventListener("change", () => { populateRcStudentSelect(); void renderReportCardPreview(); });
+["rcStudentSelect", "rcTermSelect", "rcTemplateSelect"].forEach((id) => $(id)?.addEventListener("change", () => void renderReportCardPreview()));
+$("rcPrintBtn")?.addEventListener("click", () => window.print());
+
+/* =========================
+   SYSTEM SETTINGS GOVERNANCE & PAUSE CONTROLS
+========================= */
+const DEFAULT_GOV_STATE = {
+  system_paused: false,
+  attendance_paused: false,
+  results_updates_paused: false,
+  reports_paused: false,
+  behaviour_paused: false,
+  report_cards_paused: false,
+  fees_paused: false,
+  messaging_enabled: true,
+  notifications_enabled: true,
+  default_academic_year: new Date().getFullYear(),
+  maintenance_banner: ""
+};
+
+const SYS_MODULE_CONTROLS = [
+  { key: "system_paused", title: "Master System Lock", desc: "Pause all teacher/school/student write operations across the platform.", invert: false },
+  { key: "attendance_paused", title: "Attendance Tracking", desc: "Pause daily QR & GPS attendance marking for teachers and students.", invert: false },
+  { key: "results_updates_paused", title: "Exam Results & Marks", desc: "Freeze gradebook and exam score edits across subjects.", invert: false },
+  { key: "reports_paused", title: "Reports & Incidents", desc: "Block submission of new school, teacher, or student reports.", invert: false },
+  { key: "behaviour_paused", title: "Behaviour & Conduct", desc: "Pause behaviour/conduct logging while preserving read access.", invert: false },
+  { key: "report_cards_paused", title: "Report Cards Publishing", desc: "Block report card generation and parent portal downloads.", invert: false },
+  { key: "fees_paused", title: "Fees & Payment Posting", desc: "Pause fee structure updates and manual payment postings.", invert: false },
+  { key: "messaging_enabled", title: "Direct Messaging", desc: "Allow or pause school-to-admin and teacher direct messaging.", invert: true },
+  { key: "notifications_enabled", title: "System Notifications", desc: "Allow or pause broadcast notifications and automated alerts.", invert: true }
+];
+
+function getScopeGovState(scopeKey = "__all__") {
+  const base = { ...DEFAULT_GOV_STATE, ...(systemGovernanceMap.__all__ || {}) };
+  if (scopeKey !== "__all__" && systemGovernanceMap[String(scopeKey)]) {
+    return { ...base, ...systemGovernanceMap[String(scopeKey)] };
+  }
+  return base;
+}
+
+async function initSystemSettingsPage() {
+  populateSchoolSelects();
+  try {
+    const { data, error } = await supabaseClient.from("school_settings").select("*");
+    if (!error && Array.isArray(data)) {
+      data.forEach((row) => {
+        if (!row.school_id) return;
+        systemGovernanceMap[String(row.school_id)] = {
+          ...DEFAULT_GOV_STATE,
+          ...(systemGovernanceMap[String(row.school_id)] || {}),
+          ...row
+        };
+      });
+      localStorage.setItem("accessug_system_governance", JSON.stringify(systemGovernanceMap));
+    }
+  } catch { /* use cached governance state */ }
+  renderSystemSettingsUI();
+  renderSystemSchoolMatrix();
+}
+
+function renderSystemSettingsUI() {
+  const scope = $("sysSchoolSelect")?.value || "__all__";
+  const st = getScopeGovState(scope);
+  if ($("sysDefaultYearInput")) $("sysDefaultYearInput").value = st.default_academic_year || new Date().getFullYear();
+  if ($("sysMaintenanceBanner")) $("sysMaintenanceBanner").value = st.maintenance_banner || "";
+  if ($("settingsYearDisplay")) $("settingsYearDisplay").textContent = String(st.default_academic_year || new Date().getFullYear());
+  $("sysMasterBanner")?.classList.toggle("hidden", !st.system_paused);
+
+  const grid = $("sysControlsGrid");
+  if (!grid) return;
+  grid.innerHTML = SYS_MODULE_CONTROLS.map((ctrl) => {
+    const raw = Boolean(st[ctrl.key]);
+    const isPaused = ctrl.invert ? !raw : raw;
+    const isChecked = ctrl.invert ? !raw : raw;
+    return `
+      <div class="sys-ctrl-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+          <strong>${safe(ctrl.title)}</strong>
+          <span class="badge ${isPaused ? "err" : "ok"}">${isPaused ? "PAUSED" : "ACTIVE"}</span>
+        </div>
+        <div class="muted" style="line-height:1.45">${safe(ctrl.desc)}</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px solid var(--line);margin-top:auto">
+          <span style="font-size:11px;font-weight:700;color:${isPaused ? "var(--red)" : "var(--green)"}">${isPaused ? "Blocked / Paused" : "Running Normally"}</span>
+          <button type="button" class="switch" aria-checked="${isChecked}" onclick="toggleSysControl('${ctrl.key}')"><span></span></button>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+window.toggleSysControl = (key) => {
+  const scope = $("sysSchoolSelect")?.value || "__all__";
+  const cur = getScopeGovState(scope);
+  const nextVal = !Boolean(cur[key]);
+  const updated = { ...cur, [key]: nextVal };
+  if (key === "system_paused") {
+    updated.attendance_paused = nextVal;
+    updated.results_updates_paused = nextVal;
+    updated.reports_paused = nextVal;
+    updated.behaviour_paused = nextVal;
+    updated.report_cards_paused = nextVal;
+    updated.fees_paused = nextVal;
+    updated.messaging_enabled = !nextVal;
+    updated.notifications_enabled = !nextVal;
+  }
+  systemGovernanceMap[scope] = updated;
+  localStorage.setItem("accessug_system_governance", JSON.stringify(systemGovernanceMap));
+  renderSystemSettingsUI();
+};
+
+async function persistSchoolSettingsToSupabase(schoolId, st) {
+  const coreRow = {
+    school_id: schoolId,
+    attendance_paused: Boolean(st.attendance_paused || st.system_paused),
+    results_updates_paused: Boolean(st.results_updates_paused || st.system_paused),
+    messaging_enabled: Boolean(st.messaging_enabled && !st.system_paused),
+    notifications_enabled: Boolean(st.notifications_enabled && !st.system_paused),
+    updated_by: currentAdminUserId || null,
+    updated_at: new Date().toISOString()
+  };
+  const up = await supabaseClient.from("school_settings").upsert(coreRow, { onConflict: "school_id" });
+  if (!up.error) {
+    await supabaseClient.from("school_settings").update({
+      reports_paused: Boolean(st.reports_paused || st.system_paused),
+      behaviour_paused: Boolean(st.behaviour_paused || st.system_paused),
+      report_cards_paused: Boolean(st.report_cards_paused || st.system_paused),
+      fees_paused: Boolean(st.fees_paused || st.system_paused),
+      system_paused: Boolean(st.system_paused),
+      maintenance_banner: st.maintenance_banner || null
+    }).eq("school_id", schoolId).then(() => {}).catch(() => {});
+  }
+  return !up.error;
+}
+
+async function saveSystemGovernanceState(targetScope, stateToSave) {
+  stateToSave.default_academic_year = Number($("sysDefaultYearInput")?.value || new Date().getFullYear());
+  stateToSave.maintenance_banner = $("sysMaintenanceBanner")?.value.trim() || "";
+  systemGovernanceMap[targetScope] = stateToSave;
+
+  const targetSchools = targetScope === "__all__" ? schoolsCache.map((s) => s.id) : [targetScope];
+  targetSchools.forEach((sid) => { systemGovernanceMap[String(sid)] = { ...stateToSave }; });
+  localStorage.setItem("accessug_system_governance", JSON.stringify(systemGovernanceMap));
+
+  const results = await Promise.allSettled(targetSchools.map((sid) => persistSchoolSettingsToSupabase(sid, stateToSave)));
+  const synced = results.filter((r) => r.status === "fulfilled" && r.value).length;
+
+  renderSystemSettingsUI();
+  renderSystemSchoolMatrix();
+  const notice = $("sysSettingsNotice");
+  if (notice) {
+    notice.textContent = `Saved governance controls (${synced}/${targetSchools.length} schools synced to Supabase school_settings).`;
+    notice.className = "notice show ok";
+  }
+  logAudit("System Governance Updated", targetScope === "__all__" ? "All Schools" : targetScope, stateToSave.system_paused ? "FULL PAUSE" : "Updated module controls");
+  toast("System governance settings saved.");
+}
+
+$("sysSchoolSelect")?.addEventListener("change", renderSystemSettingsUI);
+$("sysSaveSettingsBtn")?.addEventListener("click", async () => {
+  const scope = $("sysSchoolSelect")?.value || "__all__";
+  await saveSystemGovernanceState(scope, getScopeGovState(scope));
+});
+$("sysPauseAllBtn")?.addEventListener("click", async () => {
+  const scope = $("sysSchoolSelect")?.value || "__all__";
+  const allPaused = {
+    ...getScopeGovState(scope),
+    system_paused: true, attendance_paused: true, results_updates_paused: true,
+    reports_paused: true, behaviour_paused: true, report_cards_paused: true,
+    fees_paused: true, messaging_enabled: false, notifications_enabled: false
+  };
+  await saveSystemGovernanceState(scope, allPaused);
+});
+$("sysResumeAllBtn")?.addEventListener("click", async () => {
+  const scope = $("sysSchoolSelect")?.value || "__all__";
+  const allActive = {
+    ...getScopeGovState(scope),
+    system_paused: false, attendance_paused: false, results_updates_paused: false,
+    reports_paused: false, behaviour_paused: false, report_cards_paused: false,
+    fees_paused: false, messaging_enabled: true, notifications_enabled: true
+  };
+  await saveSystemGovernanceState(scope, allActive);
+});
+$("sysRefreshMatrixBtn")?.addEventListener("click", initSystemSettingsPage);
+
+function renderSystemSchoolMatrix() {
+  const tbody = $("sysSchoolMatrixBody");
+  if (!tbody) return;
+  const pill = (paused) => `<span class="badge ${paused ? "err" : "ok"}">${paused ? "Paused" : "Active"}</span>`;
+  tbody.innerHTML = schoolsCache.length ? schoolsCache.map((s) => {
+    const st = getScopeGovState(s.id);
+    return `
+      <tr>
+        <td><strong>${safe(s.name)}</strong><div class="muted font-mono">${safe(s.code || "")}</div></td>
+        <td>${pill(st.attendance_paused || st.system_paused)}</td>
+        <td>${pill(st.results_updates_paused || st.system_paused)}</td>
+        <td>${pill(st.reports_paused || st.system_paused)}</td>
+        <td>${pill(!st.messaging_enabled || st.system_paused)}</td>
+        <td>${pill(st.system_paused)}</td>
+        <td>
+          <div style="display:flex;gap:6px">
+            <button type="button" class="small-btn" onclick="$('sysSchoolSelect').value='${safe(s.id)}';renderSystemSettingsUI()">Configure</button>
+            <button type="button" class="small-btn ${st.system_paused ? "" : "danger-btn"}" onclick="toggleSchoolQuickPause('${safe(s.id)}')">${st.system_paused ? "Resume" : "Pause All"}</button>
+          </div>
+        </td>
+      </tr>
+    `;
+  }).join("") : '<tr><td colspan="7" class="empty">No registered schools yet.</td></tr>';
+}
+
+window.toggleSchoolQuickPause = async (sid) => {
+  const cur = getScopeGovState(sid);
+  const pause = !cur.system_paused;
+  await saveSystemGovernanceState(sid, {
+    ...cur,
+    system_paused: pause, attendance_paused: pause, results_updates_paused: pause,
+    reports_paused: pause, behaviour_paused: pause, report_cards_paused: pause,
+    fees_paused: pause, messaging_enabled: !pause, notifications_enabled: !pause
+  });
+};
 
 /* =========================
    PROCA CONTROL CENTER
@@ -4943,7 +6800,7 @@ $("adminAttendanceRefresh")?.addEventListener("click", loadAdminAttendanceRecord
   });
 })();
 
-// PROFILE & PHOTO CROPPER
+// PROFILE & PHOTO CROPPER (EDITABLE NAME + RESILIENT PHOTO UPLOAD)
 (function () {
   const modal = $("profileModal"), trigger = $("profileTrigger"), cropModal = $("profileCropModal"), canvas = $("profileCropCanvas"), stage = $("profileCropStage"), zoom = $("profileZoom");
   if (!modal || !trigger) return;
@@ -4958,13 +6815,21 @@ $("adminAttendanceRefresh")?.addEventListener("click", loadAdminAttendanceRecord
     const { data, error } = await supabaseClient.auth.getUser();
     if (error || !data?.user) return;
     currentUser = data.user;
-    const prof = await supabaseClient.from("profiles").select("full_name,role").eq("id", currentUser.id).maybeSingle();
-    const name = prof.data?.full_name || currentUser.user_metadata?.full_name || "Administrator";
+    let profData = null;
+    try {
+      let prof = await supabaseClient.from("profiles").select("full_name,role,avatar_url").eq("id", currentUser.id).maybeSingle();
+      if (prof.error) prof = await supabaseClient.from("profiles").select("full_name,role").eq("id", currentUser.id).maybeSingle();
+      profData = prof.data;
+    } catch {}
+    const name = profData?.full_name || currentUser.user_metadata?.full_name || "Administrator";
     const email = currentUser.email || "";
-    const url = currentUser.user_metadata?.avatar_url || "";
+    const url = profData?.avatar_url || currentUser.user_metadata?.avatar_url || localStorage.getItem("accessug_admin_avatar_" + currentUser.id) || "";
     oldAvatarUrl = url;
     setAvatar($("profilePhoto"), url, name, email);
     setAvatar(document.querySelector("#profileTrigger .avatar"), url, name, email);
+    if ($("profileEditName")) $("profileEditName").value = name;
+    if (document.querySelector(".profile-info b")) document.querySelector(".profile-info b").textContent = name;
+    if ($("welcomeHeading")) $("welcomeHeading").textContent = `Welcome back, ${name}`;
     [["profileModalName", name], ["profileModalEmail", email], ["profileModalSchool", activeSupabaseConfig?.label || "ACCESS UG Platform"], ["profileReadName", name], ["profileReadEmail", email], ["profileReadSchool", activeSupabaseConfig?.label || "ACCESS UG Platform"]].forEach(([k, v]) => { if ($(k)) $(k).textContent = v; });
   }
   window.accessugRefreshProfile = refreshProfile;
@@ -4997,30 +6862,62 @@ $("adminAttendanceRefresh")?.addEventListener("click", loadAdminAttendanceRecord
   stage?.addEventListener("pointerdown", (e) => { if (!cropImage) return; dragging = true; lastX = e.clientX; lastY = e.clientY; stage.setPointerCapture?.(e.pointerId); });
   stage?.addEventListener("pointermove", (e) => { if (!dragging) return; cropX += e.clientX - lastX; cropY += e.clientY - lastY; lastX = e.clientX; lastY = e.clientY; drawCrop(); });
   stage?.addEventListener("pointerup", () => dragging = false);
+
   $("profileCropSave")?.addEventListener("click", async () => {
     if (!currentUser || !cropImage) return;
     const btn = $("profileCropSave"); btn.disabled = true; btn.textContent = "Saving…";
     try {
-      const out = document.createElement("canvas"); out.width = 512; out.height = 512;
-      const c = out.getContext("2d"); c.beginPath(); c.arc(256, 256, 256, 0, Math.PI * 2); c.clip();
-      const sc = 512 / canvas.width, base = Math.max(canvas.width / cropImage.width, canvas.height / cropImage.height), s = base * cropScale * sc;
-      c.drawImage(cropImage, (512 - cropImage.width * s) / 2 + cropX * sc, (512 - cropImage.height * s) / 2 + cropY * sc, cropImage.width * s, cropImage.height * s);
-      const blob = await new Promise((res, rej) => out.toBlob((b) => b ? res(b) : rej(new Error("Image export failed")), "image/webp", 0.9));
+      const out = document.createElement("canvas"); out.width = 400; out.height = 400;
+      const c = out.getContext("2d"); c.beginPath(); c.arc(200, 200, 200, 0, Math.PI * 2); c.clip();
+      const sc = 400 / canvas.width, base = Math.max(canvas.width / cropImage.width, canvas.height / cropImage.height), s = base * cropScale * sc;
+      c.drawImage(cropImage, (400 - cropImage.width * s) / 2 + cropX * sc, (400 - cropImage.height * s) / 2 + cropY * sc, cropImage.width * s, cropImage.height * s);
+      const blob = await new Promise((res, rej) => out.toBlob((b) => b ? res(b) : rej(new Error("Image export failed")), "image/webp", 0.88));
       const path = `${currentUser.id}/avatar-${Date.now()}.webp`;
-      const up = await supabaseClient.storage.from("avatars").upload(path, blob, { contentType: "image/webp", upsert: false });
-      if (up.error) throw up.error;
-      const url = supabaseClient.storage.from("avatars").getPublicUrl(path).data?.publicUrl;
-      await supabaseClient.auth.updateUser({ data: { avatar_url: `${url}?v=${Date.now()}` } });
+
+      let finalUrl = "";
+      const up = await supabaseClient.storage.from("avatars").upload(path, blob, { contentType: "image/webp", upsert: true });
+      if (!up.error) {
+        const pub = supabaseClient.storage.from("avatars").getPublicUrl(path).data?.publicUrl;
+        if (pub) finalUrl = `${pub}?v=${Date.now()}`;
+      }
+      if (!finalUrl) {
+        const outSmall = document.createElement("canvas"); outSmall.width = 180; outSmall.height = 180;
+        const cs = outSmall.getContext("2d"); cs.beginPath(); cs.arc(90, 90, 90, 0, Math.PI * 2); cs.clip();
+        cs.drawImage(out, 0, 0, 180, 180);
+        finalUrl = outSmall.toDataURL("image/webp", 0.78);
+      }
+
+      localStorage.setItem("accessug_admin_avatar_" + currentUser.id, finalUrl);
+      await supabaseClient.auth.updateUser({ data: { avatar_url: finalUrl } }).catch(() => {});
+      await supabaseClient.from("profiles").update({ avatar_url: finalUrl }).eq("id", currentUser.id).then(() => {}).catch(() => {});
       await refreshProfile(); closeCrop(); setStatus("Profile photo updated.", "ok");
-    } catch (err) { setStatus(err.message || "Photo upload failed.", "error"); }
+      toast("Profile photo updated.");
+    } catch (err) { setStatus(err.message || "Photo update failed.", "error"); }
     finally { btn.disabled = false; btn.textContent = "Save Photo"; }
   });
+
   $("removeProfileBtn")?.addEventListener("click", async () => {
     try {
+      if (currentUser) localStorage.removeItem("accessug_admin_avatar_" + currentUser.id);
       await supabaseClient.auth.updateUser({ data: { avatar_url: null } });
+      if (currentUser) await supabaseClient.from("profiles").update({ avatar_url: null }).eq("id", currentUser.id).then(() => {}).catch(() => {});
       await refreshProfile(); setStatus("Profile photo removed.", "ok");
     } catch (err) { setStatus(err.message, "error"); }
   });
+
+  $("saveProfileNameBtn")?.addEventListener("click", async () => {
+    if (!currentUser) return;
+    const newName = ($("profileEditName")?.value || "").trim();
+    if (!newName) { setStatus("Enter a valid display name.", "error"); return; }
+    try {
+      await supabaseClient.auth.updateUser({ data: { full_name: newName } });
+      await supabaseClient.from("profiles").update({ full_name: newName }).eq("id", currentUser.id).then(() => {}).catch(() => {});
+      await refreshProfile();
+      setStatus("Display name updated.", "ok");
+      toast("Profile name updated.");
+    } catch (err) { setStatus(err.message || "Could not update name.", "error"); }
+  });
+
   $("changePasswordBtn")?.addEventListener("click", async () => {
     const a = $("newPassword").value, b = $("confirmPassword").value;
     if (a.length < 8 || a !== b) { setStatus("Passwords must match (min 8 chars).", "error"); return; }
@@ -5061,16 +6958,20 @@ $("logout").addEventListener("click", async () => {
 });
 
 async function loadAllCounts() {
-  await Promise.allSettled([loadClasses(), loadSchools(), loadStudents(), loadTeachers(), loadStaff(), loadBehaviourRecords(), loadAdminReports()]);
+  await Promise.allSettled([loadClasses(), loadSchools(), loadStudents(), loadTeachers(), loadStaff(), loadBehaviourRecords(), loadAdminReports(), loadAcademicTerms(), initCalendarModule(), initSystemSettingsPage()]);
+  ensureReportTemplates();
+  loadScaleSettings();
   await syncProcaFromSupabase();
   $("navDevCount").textContent = procaState.devices.length;
   $("dashDevicesSub").textContent = `${procaState.devices.length} managed endpoints`;
-  $("settingsYearDisplay").textContent = String(new Date().getFullYear());
+  $("settingsYearDisplay").textContent = String(getScopeGovState("__all__").default_academic_year || new Date().getFullYear());
 }
 
 (async function init() {
   applyAppearance(getSavedAppearance());
   renderAuditLog();
+  ensureReportTemplates();
+  loadScaleSettings();
   const ok = await requireAdministrator();
   if (!ok) return;
   startNotificationRealtime();
