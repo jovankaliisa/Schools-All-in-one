@@ -268,6 +268,16 @@ button,input,select{font:inherit}
               <label for="password">Password</label>
               <div class="input-box"><input id="password" type="password" placeholder="Enter your password" autocomplete="current-password" required></div>
             </div>
+            <div class="form-group">
+              <label for="portalTarget">Portal Workspace</label>
+              <div class="input-box" style="padding-left:0">
+                <select id="portalTarget" style="width:100%;min-height:42px;padding:10px 12px;border:1.5px solid #dce4ef;border-radius:9px;background:#fff;color:#1e3356;font-size:13px;font-weight:600">
+                  <option value="auto">Auto-detect (School or Admin)</option>
+                  <option value="school">ACCESS UG School Dashboard</option>
+                  <option value="admin">ACCESS UG Platform Admin + PROCA</option>
+                </select>
+              </div>
+            </div>
             <input id="role" type="hidden" value="administrator">
             <div class="login-options">
               <label class="remember"><input type="checkbox" id="rememberMe" checked><span>Remember me</span></label>
@@ -292,6 +302,11 @@ const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLI
   auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
 });
 
+const params = new URLSearchParams(window.location.search);
+const portalParam = params.get("portal");
+const portalSelect = document.getElementById("portalTarget");
+if (portalParam === "school" && portalSelect) portalSelect.value = "school";
+
 const loginAlert = document.getElementById("loginAlert");
 function showAlert(msg, kind = "err") {
   loginAlert.textContent = msg;
@@ -300,7 +315,7 @@ function showAlert(msg, kind = "err") {
 
 document.getElementById("forgotBtn").addEventListener("click", async () => {
   const email = document.getElementById("email").value.trim();
-  if (!email) { showAlert("Enter your administrator email address above first, then click Forgot password?."); return; }
+  if (!email) { showAlert("Enter your email address above first, then click Forgot password?."); return; }
   const { error } = await supabaseClient.auth.resetPasswordForEmail(email, { redirectTo: window.location.href });
   if (error) showAlert(error.message);
   else showAlert("Password reset link sent to " + email, "ok");
@@ -313,6 +328,7 @@ loginForm.addEventListener("submit", async (e) => {
   loginAlert.className = "login-alert";
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
+  const targetChoice = portalSelect?.value || "auto";
   if (!email || !password) { showAlert("Please enter your email and password."); return; }
 
   loginButton.disabled = true;
@@ -322,22 +338,39 @@ loginForm.addEventListener("submit", async (e) => {
     if (authError) throw new Error(authError.message);
     if (!authData?.user || !authData?.session) throw new Error("Login succeeded, but no active session was created.");
 
-    const { data: profile, error: profileError } = await supabaseClient
-      .from("profiles").select("id,full_name,role").eq("id", authData.user.id).maybeSingle();
-    if (profileError) throw new Error("Could not read your ACCESS UG profile: " + profileError.message);
-    if (!profile) {
-      await supabaseClient.auth.signOut();
-      throw new Error("This account has no ACCESS UG profile.");
+    const { data: profile } = await supabaseClient
+      .from("profiles").select("id,full_name,role,school_id").eq("id", authData.user.id).maybeSingle();
+    const meta = authData.user.user_metadata || {};
+    const role = String(profile?.role || meta.role || "").trim().toLowerCase();
+
+    let resolvedSchoolId = profile?.school_id || meta.school_id || null;
+    if (!resolvedSchoolId) {
+      try {
+        const rr = await supabaseClient.rpc("school_find_by_user", { p_user_id: authData.user.id });
+        if (!rr.error && rr.data) resolvedSchoolId = rr.data;
+      } catch {}
     }
-    const role = String(profile.role || "").trim().toLowerCase();
-    if (!["administrator", "platform_admin", "school_admin", "admin"].includes(role)) {
+
+    const isAdmin = ["administrator", "platform_admin", "super_admin", "admin"].includes(role);
+    const isSchoolUser = ["school", "school_admin", "staff"].includes(role) || !!resolvedSchoolId;
+    if (!isAdmin && !isSchoolUser) {
       await supabaseClient.auth.signOut();
-      throw new Error("Access denied. Your account role is '" + role + "', not administrator.");
+      throw new Error("Access denied. This account does not have Administrator or School portal permissions.");
     }
-    localStorage.setItem("accessug_selected_role", role);
+
+    localStorage.setItem("accessug_selected_role", role || (isSchoolUser ? "school" : "administrator"));
     localStorage.setItem("accessug_login_email", email.toLowerCase());
-    localStorage.setItem("accessug_full_name", profile.full_name || "");
-    window.location.replace("./accessug-admin.html");
+    localStorage.setItem("accessug_full_name", profile?.full_name || meta.full_name || "");
+    if (resolvedSchoolId) {
+      sessionStorage.setItem("accessug_school_id", String(resolvedSchoolId));
+      localStorage.setItem("accessug_school_id", String(resolvedSchoolId));
+    }
+
+    if (targetChoice === "school" || (!isAdmin && isSchoolUser)) {
+      window.location.replace("./school-dashboard.html");
+    } else {
+      window.location.replace("./accessug-admin.html");
+    }
   } catch (err) {
     loginButton.disabled = false;
     loginButton.textContent = "Login to Portal";

@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import {
   Activity, AppWindow, ArrowUpRight, Bell, BookOpen, ChevronDown, Command,
-  Cpu, Filter, Globe2, LayoutDashboard, Laptop, LogOut, Menu, Monitor,
+  Cpu, Filter, Globe2, GraduationCap, LayoutDashboard, Laptop, LogOut, Menu, Monitor,
   Palette, Plus, Search, Settings2, Shield, ShieldCheck, SlidersHorizontal,
   Sparkles, Users, Wifi, X, Moon, Sun, Check, AlertCircle
 } from "lucide-react";
@@ -183,6 +183,7 @@ export default function Dashboard({ stats, school, schoolOptions, devices, profi
             <strong>Protected by design</strong><p>School-scoped access controls are active.</p>
             <span className="security-status"><i/> SECURITY ACTIVE</span>
           </div>
+          <a className="nav-item" href="/school-dashboard.html" style={{ textDecoration: "none" }}><GraduationCap size={18}/><span>School Dashboard</span><ArrowUpRight size={14} style={{ marginLeft: "auto" }}/></a>
           <a className="nav-item" href="/accessug-admin.html" style={{ textDecoration: "none" }}><Sparkles size={18}/><span>ACCESS UG Admin</span><ArrowUpRight size={14} style={{ marginLeft: "auto" }}/></a>
           <button className="nav-item"><Settings2 size={18}/><span>Settings</span></button>
           <div className="profile-row"><div className="profile-avatar">{profile.name.slice(0,1).toUpperCase()}</div>
@@ -209,7 +210,18 @@ export default function Dashboard({ stats, school, schoolOptions, devices, profi
           <div className="welcome-row"><div><div className="eyebrow"><Sparkles size={13}/> SCHOOL DEVICE INTELLIGENCE</div>
             <h1>{active === "overview" ? "Good to see you." : heading}<span className="heading-period"> {active === "overview" ? "Let's secure your campus." : ""}</span></h1>
             <p className="page-subtitle">Monitor, configure and protect every managed Windows endpoint.</p></div>
-            <div className="date-chip"><span className="live-pulse"/> LIVE CONTROL PLANE</div>
+            <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
+              <a
+                href="/school-dashboard.html"
+                className="primary-button"
+                style={{ textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "7px" }}
+              >
+                <GraduationCap size={16} />
+                <span>Open School Dashboard</span>
+                <ArrowUpRight size={14} />
+              </a>
+              <div className="date-chip"><span className="live-pulse"/> LIVE CONTROL PLANE</div>
+            </div>
           </div>
 
           <div className="stats-grid">

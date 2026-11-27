@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { AlertCircle, ArrowRight, LayoutDashboard, Lock, Mail, ShieldCheck } from "lucide-react";
+import { AlertCircle, ArrowRight, GraduationCap, LayoutDashboard, Lock, Mail, ShieldCheck } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
 export default function LoginPage() {
@@ -63,30 +63,79 @@ export default function LoginPage() {
           </div>
         </div>
 
-        <a
-          href="/accessug-admin.html"
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            gap: "10px",
-            padding: "11px 14px",
-            marginBottom: "18px",
-            borderRadius: "10px",
-            border: "1px solid rgba(37, 201, 232, 0.35)",
-            background: "linear-gradient(120deg, rgba(18, 72, 108, 0.45), rgba(14, 34, 62, 0.65))",
-            color: "#c8f4ff",
-            textDecoration: "none",
-            fontSize: "11px",
-            fontWeight: 700,
-          }}
-        >
-          <span style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-            <LayoutDashboard size={15} />
-            Open ACCESS UG Unified Admin + PROCA
-          </span>
-          <ArrowRight size={14} />
-        </a>
+        <div style={{ display: "grid", gap: "8px", marginBottom: "18px" }}>
+          <a
+            href="/school-dashboard.html"
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: "10px",
+              padding: "12px 14px",
+              borderRadius: "10px",
+              border: "1px solid rgba(57, 214, 161, 0.45)",
+              background: "linear-gradient(120deg, rgba(16, 78, 66, 0.55), rgba(14, 44, 62, 0.72))",
+              color: "#d1fae5",
+              textDecoration: "none",
+              fontSize: "12px",
+              fontWeight: 700,
+            }}
+          >
+            <span style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+              <GraduationCap size={16} />
+              Open ACCESS UG School Dashboard
+            </span>
+            <ArrowRight size={15} />
+          </a>
+
+          <a
+            href="/admin-login.html?portal=school"
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: "10px",
+              padding: "10px 14px",
+              borderRadius: "10px",
+              border: "1px solid rgba(148, 163, 184, 0.25)",
+              background: "rgba(15, 23, 42, 0.55)",
+              color: "#e2e8f0",
+              textDecoration: "none",
+              fontSize: "11px",
+              fontWeight: 600,
+            }}
+          >
+            <span style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+              <Lock size={14} />
+              School &amp; Admin Login Portal (ACCESS UG)
+            </span>
+            <ArrowRight size={14} />
+          </a>
+
+          <a
+            href="/accessug-admin.html"
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: "10px",
+              padding: "10px 14px",
+              borderRadius: "10px",
+              border: "1px solid rgba(37, 201, 232, 0.35)",
+              background: "linear-gradient(120deg, rgba(18, 72, 108, 0.45), rgba(14, 34, 62, 0.65))",
+              color: "#c8f4ff",
+              textDecoration: "none",
+              fontSize: "11px",
+              fontWeight: 700,
+            }}
+          >
+            <span style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+              <LayoutDashboard size={15} />
+              Open ACCESS UG Unified Admin + PROCA
+            </span>
+            <ArrowRight size={14} />
+          </a>
+        </div>
 
         <div className="login-eyebrow">SCHOOL ADMINISTRATOR ACCESS</div>
         <h1>Sign in</h1>

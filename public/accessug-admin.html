@@ -692,6 +692,11 @@ tbody tr:hover{background:var(--accent-soft)}
 
           <div class="ag-note">Your account information is protected through secure authentication.</div>
 
+          <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+            <a href="./school-dashboard.html" style="flex:1;min-width:160px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 12px;border-radius:10px;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;font-size:12px;font-weight:700;text-decoration:none">Open School Dashboard →</a>
+            <a href="./admin-login.html?portal=school" style="flex:1;min-width:160px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 12px;border-radius:10px;border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;font-size:12px;font-weight:700;text-decoration:none">Multi-Portal Login →</a>
+          </div>
+
           <div style="margin-top:14px;padding-top:12px;border-top:1px dashed #e2e8f0">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
               <span id="authConnPill" class="auth-conn-pill">Checking Supabase…</span>
@@ -786,6 +791,7 @@ tbody tr:hover{background:var(--accent-soft)}
   </nav>
 
   <div class="sidebar-foot">
+    <a href="./school-dashboard.html" class="logout-btn" style="text-decoration:none;display:flex;align-items:center;justify-content:center;margin-bottom:8px;background:rgba(57,214,161,.14);color:#6ee7b7;border:1px solid rgba(57,214,161,.32)">🏫 School Dashboard →</a>
     <button id="logout" class="logout-btn" type="button">↪ Logout</button>
   </div>
 </aside>
@@ -829,6 +835,7 @@ tbody tr:hover{background:var(--accent-soft)}
           <p id="welcomeSubtext">Unified ACCESS UG School Management + PROCA Device Control Plane. Manage schools, payment-coded learners, behaviour, reports, messaging, and endpoint kiosks from one command center.</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <a class="btn" href="./school-dashboard.html" style="background:rgba(16,185,129,.28);color:#ecfdf5;text-decoration:none;display:inline-flex;align-items:center">School Dashboard →</a>
           <button class="btn" onclick="openModal()" style="background:#fff;color:#061a38">+ Add School</button>
           <button class="btn" onclick="show('students');openStudentModal()" style="background:rgba(255,255,255,.16)">+ Register Student</button>
           <button class="btn" onclick="show('appearance')" style="background:rgba(18,199,245,.22)">Customize UI</button>
