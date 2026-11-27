@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#06266f">
+<meta name="description" content="PROCA — School Management Platform by Jovan Kalisa.">
+<title>PROCA | Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#041d59;--blue:#0648ef;--cyan:#12c7f5;--ink:#071d5e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;padding:16px;background:#edf3ff;font-family:Inter,Arial,sans-serif;color:var(--ink)}
+.shell{max-width:1600px;margin:auto;padding:0 0 14px;border:1px solid white;border-radius:28px;background:#f8faff;box-shadow:0 15px 40px #1451b522;overflow:hidden}
+header{height:76px;margin:0 12px;display:flex;align-items:center;gap:24px;padding:0 22px;background:#fff;border-radius:0 0 22px 22px;box-shadow:0 5px 20px #123c8010}
+.brand{display:flex;align-items:center;gap:12px;min-width:350px;color:var(--ink);text-decoration:none}
+.logo{height:46px;width:46px;border-radius:14px;display:grid;place-items:center;color:#fff;font-size:32px;font-weight:900;background:linear-gradient(145deg,#00aaff,#0648ed 60%,#0905b9);box-shadow:0 7px 15px #0648ef45}
+.brand-name{font-size:19px;font-weight:900;line-height:1.05}
+.brand small{display:block;font-size:10px;color:#0871ce;font-weight:700;margin-top:3px}
+.brand-divider{height:30px;width:1px;background:#1647a0;margin:0 8px}
+.brand-caption{font-size:10px;font-weight:600}
+nav{display:flex;align-items:center;gap:8px;margin:auto}
+nav a,.nav-actions a{font-size:12px;font-weight:750;text-decoration:none;color:#07194d;padding:12px 15px;border-radius:24px}
+nav a:hover,nav a.current{background:linear-gradient(110deg,#087aff,#0919e7);color:#fff;box-shadow:0 6px 15px #0751ec35}
+.nav-actions{display:flex;gap:10px;align-items:center}
+.nav-actions a{padding:12px 19px}
+.sign{border:1.5px solid #0750ff;color:#0648ef!important;background:white}
+.create{color:white!important;background:linear-gradient(110deg,#008cff,#0648ef 60%,#0806b9);box-shadow:0 7px 14px #0648ef35}
+.menu{display:none;border:0;background:#edf3ff;color:#0648ef;border-radius:10px;padding:9px 12px;font-size:22px}
+.hero{position:relative;isolation:isolate;min-height:calc(100vh - 125px);margin:9px 12px 0;border-radius:23px;overflow:hidden;display:flex;align-items:center;padding:7% 5.5%;color:#fff;background:linear-gradient(112deg,#06215e 0%,#032c80 48%,#061b65 100%)}
+.hero:before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 76% 18%,#148cff99,transparent 35%),radial-gradient(ellipse at 12% 42%,#0065ff88,transparent 38%),linear-gradient(90deg,#00194ce8 0%,#002b79a8 58%,#00184bc9 100%)}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;opacity:.17;background:linear-gradient(125deg,transparent 20%,#58c4ff 20.2%,transparent 21%),linear-gradient(45deg,transparent 60%,#fff 60.2%,transparent 61%)}
+.copy{width:52%;max-width:690px;position:relative;z-index:2}
+.lockup{display:flex;align-items:center;gap:19px;margin-bottom:28px}
+.lockup .logo{width:80px;height:80px;border-radius:21px;font-size:56px}
+.lockup strong{display:block;font-size:34px;letter-spacing:-1.5px}
+.lockup small{font-size:15px;color:#7bdcff;font-weight:700}
+.tagline{font-size:13px;font-weight:850;letter-spacing:3px;color:#12c7ff;margin:0 0 25px}
+h1{font-size:clamp(38px,4.2vw,62px);line-height:1.12;letter-spacing:-2.5px;margin:0 0 25px;font-weight:900}
+h1 span{color:#13c8ff}
+.description{font-size:15px;line-height:1.9;max-width:510px;color:#f1f6ff}
+.pills{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.pills div{display:flex;align-items:center;gap:9px;background:#0645a9a8;border:1px solid #65b7ff30;border-radius:13px;padding:11px 13px;font-size:11px;font-weight:750;line-height:1.3}
+.pills b{font-size:22px;color:#16d1ff}
+.art{position:absolute;inset:0 0 0 42%;z-index:-1;overflow:hidden;background:linear-gradient(130deg,#167dff33,#03184c33)}
+.orb{position:absolute;border-radius:50%;filter:blur(1px)}
+.orb.one{width:470px;height:470px;right:5%;top:-28%;background:linear-gradient(140deg,#168affaa,#001c75aa);box-shadow:inset -20px -30px 60px #00134d}
+.orb.two{width:280px;height:280px;right:30%;top:12%;background:linear-gradient(145deg,#1aaaff77,#031c65aa)}
+.school{position:absolute;right:4%;bottom:22%;width:70%;height:43%;opacity:.55;filter:drop-shadow(0 10px 18px #0008)}
+.roof{height:20%;background:linear-gradient(90deg,#071c4b,#1b6fc4);clip-path:polygon(8% 100%,30% 0,100% 55%,100% 100%)}
+.body{height:75%;background:linear-gradient(90deg,#061e4c,#1b5795);border:5px solid #8bcaff44;position:relative}
+.windows{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;padding:16px}
+.windows i{height:35px;background:linear-gradient(135deg,#65caff,#071c5b);border:2px solid #6fbfff66}
+.door{position:absolute;bottom:0;left:45%;width:12%;height:48%;background:#06163f;border:3px solid #79c9ff66}
+.trees{position:absolute;left:-5%;bottom:-10%;width:110%;height:30%;display:flex;justify-content:space-around}
+.trees i{width:70px;height:90px;background:#062b49;border-radius:60% 50% 45% 50%;box-shadow:0 15px 0 -5px #042349}
+.wave{position:absolute;left:-10%;width:120%;height:22%;border-radius:50%;transform:rotate(-8deg)}
+.wave.a{bottom:-8%;background:linear-gradient(180deg,#159cff,#0044d6 65%,#001b70);border-top:4px solid #45d0ff}
+.wave.b{bottom:-14%;background:linear-gradient(180deg,#063aa9,#00114c);border-top:2px solid #117bff}
+.cta{position:absolute;right:5%;bottom:10%;width:310px;padding:25px;border:1px solid #ffffff45;border-radius:22px;background:linear-gradient(145deg,#ffffffed,#eaf2ffdf);color:#071c5d;box-shadow:0 18px 40px #00123c50;backdrop-filter:blur(12px)}
+.cta-icon{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#e2f3ff;color:#0756ec;font-size:24px}
+.cta h2{font-size:17px;line-height:1.4;margin:15px 0 8px}
+.cta p{font-size:12px;line-height:1.6;color:#62749c}
+.cta-buttons{display:grid;gap:9px;margin-top:16px}
+.cta-buttons a{text-align:center;text-decoration:none;border-radius:16px;padding:14px;font-size:12px;font-weight:800}
+.white{background:#fff;color:#0648ef;border:1px solid #c8d8ff}
+.glass{background:#eaf1ff;color:#0743b8}
+.footnote{position:absolute;bottom:20px;left:5.5%;font-size:9px;letter-spacing:2px;color:#83caff;font-weight:800}
+.footnote span{display:inline-block;width:25px;height:2px;background:#11c7ff;vertical-align:middle;margin-right:8px}
+.info{margin:24px 12px 0;padding:70px 7%;border-radius:22px;background:#fff}
+.info h2{font-size:34px;margin:0 0 16px}
+.info>p{max-width:850px;line-height:1.8;color:#52658f}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.cards article{padding:24px;border:1px solid #dce6ff;border-radius:17px;background:#f7f9ff}
+.cards h3{margin:0 0 9px}.cards p{font-size:13px;line-height:1.7;color:#63749f}
+footer{display:flex;justify-content:space-between;padding:18px 30px 5px;color:#6e80a8;font-size:10px}
+@media(max-width:950px){header{gap:10px}.brand{min-width:unset}.brand-divider,.brand-caption{display:none}nav{gap:0}.nav-actions a{padding:10px 12px}.copy{width:60%}.cta{width:270px;right:3%}}
+@media(max-width:720px){body{padding:6px}.shell{border-radius:18px}header{height:auto;min-height:68px;margin:0 6px;padding:10px 12px;flex-wrap:wrap}.brand{flex:1}.brand-name{font-size:17px}.menu{display:block}nav,.nav-actions{display:none;width:100%;flex-direction:column;align-items:stretch;margin:0}nav.open,.nav-actions.open{display:flex}nav a,.nav-actions a{text-align:center}.hero{margin:6px;min-height:850px;align-items:flex-start;padding:48px 25px}.copy{width:100%}.lockup .logo{width:64px;height:64px;font-size:44px}.lockup strong{font-size:28px}.hero h1{font-size:43px}.art{inset:42% 0 0 0;opacity:.8}.cta{right:20px;left:20px;bottom:55px;width:auto}.footnote{bottom:20px;left:25px;font-size:8px}.info{margin:12px 6px;padding:42px 24px}.info h2{font-size:28px}.cards{grid-template-columns:1fr}footer{padding:15px;gap:12px;flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header>
+  <a class="brand" href="index.html" aria-label="PROCA home">
+    <span class="logo">P</span><span class="brand-name">PROCA<small>by Jovan Kalisa</small></span>
+    <span class="brand-divider"></span><span class="brand-caption">School Management Platform</span>
+  </a>
+  <button class="menu" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+  <nav id="navLinks">
+    <a class="current" href="#home">⌂ Home</a><a href="#about">About</a><a href="#features">Features</a><a href="#support">Support</a>
+  </nav>
+  <div class="nav-actions" id="navActions">
+    <a class="sign" href="login.html">↪ Sign In</a>
+    <a class="create" href="create-account.html">♟ Create Account</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="copy">
+    <div class="lockup"><span class="logo">P</span><span><strong>PROCA</strong><small>by Jovan Kalisa</small></span></div>
+    <p class="tagline">— SMART&nbsp; • &nbsp;SECURE&nbsp; • &nbsp;RELIABLE</p>
+    <h1>One smarter way to<br>manage every school<br><span>computer.</span></h1>
+    <p class="description">Register your school, create your administrator account and bring your Windows and Android devices under one secure learning environment.</p>
+    <div class="pills"><div><b>⬡</b>Secure<br>Platform</div><div><b>ϟ</b>Easy<br>Management</div><div><b>▥</b>Better<br>Learning</div></div>
+  </div>
+  <div class="art" aria-hidden="true"><div class="orb one"></div><div class="orb two"></div><div class="school"><div class="roof"></div><div class="body"><div class="windows"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="door"></div></div><div class="trees"><i></i><i></i><i></i><i></i></div></div><div class="wave a"></div><div class="wave b"></div></div>
+  <aside class="cta"><div class="cta-icon">✦</div><h2>Your school's digital environment,<br>all in one place.</h2><p>Manage people, devices and learning resources from one secure platform.</p><div class="cta-buttons"><a class="white" href="login.html">Sign In →</a><a class="glass" href="create-account.html">Create School Account</a></div></aside>
+  <div class="footnote"><span></span> CONNECTING SCHOOLS. MANAGING TECHNOLOGY. EMPOWERING LEARNING.</div>
+</section>
+
+<section class="info" id="about">
+  <p class="tagline">ABOUT PROCA</p><h2>One connected ecosystem for smarter schools.</h2>
+  <p>PROCA is a school technology management platform designed to help institutions organise their digital learning environment from one place. It brings school accounts, administrator access, Windows and Android device oversight, digital safety and learning support into one coordinated experience.</p>
+</section>
+<section class="info" id="features">
+  <p class="tagline">BUILT FOR SCHOOLS</p><h2>Tools for a smarter school environment.</h2>
+  <div class="cards">
+    <article><h3>School Accounts</h3><p>Register an institution and establish its first authorised administrator account.</p></article>
+    <article><h3>Device Management</h3><p>Bring Windows computers and Android devices into a coordinated school environment.</p></article>
+    <article><h3>Security &amp; Access</h3><p>Authenticated accounts and role-aware access help protect school information.</p></article>
+    <article><h3>Academic Support</h3><p>Support a more organised digital learning environment for school communities.</p></article>
+    <article><h3>Progress &amp; Oversight</h3><p>Build toward clearer visibility of school technology use and learning progress.</p></article>
+    <article><h3>Central Workspace</h3><p>Keep school administration and digital tools connected through one platform.</p></article>
+  </div>
+</section>
+<section class="info" id="support">
+  <p class="tagline">WE'RE HERE TO HELP</p><h2>PROCA Support</h2>
+  <p>For help with school registration, account access or device enrolment, contact your PROCA platform administrator.</p>
+  <a class="create" style="display:inline-block;text-decoration:none;border-radius:18px;padding:14px 22px;font-size:13px;font-weight:800" href="login.html">Sign In →</a>
+</section>
+</main>
+<footer><span>© <span id="year"></span> PROCA by Jovan Kalisa</span><span>SMART&nbsp; • &nbsp;SECURE&nbsp; • &nbsp;RELIABLE</span></footer>
+</div>
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+const menu = document.getElementById('menuToggle');
+menu.addEventListener('click', () => {
+  const expanded = menu.getAttribute('aria-expanded') === 'true';
+  menu.setAttribute('aria-expanded', String(!expanded));
+  document.getElementById('navLinks').classList.toggle('open', !expanded);
+  document.getElementById('navActions').classList.toggle('open', !expanded);
+});
+document.querySelectorAll('#navLinks a').forEach(link => link.addEventListener('click', () => {
+  document.getElementById('navLinks').classList.remove('open');
+  document.getElementById('navActions').classList.remove('open');
+  menu.setAttribute('aria-expanded', 'false');
+}));
+</script>
+</body>
+</html>
